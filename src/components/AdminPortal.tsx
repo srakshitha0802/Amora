@@ -476,7 +476,10 @@ export default function AdminPortal() {
                       <span className={`admin-status is-${product.status}`}>{product.status}</span>
                     </div>
                     <div className="admin-product-card-body">
-                      <span className="admin-product-category">{product.primaryCategory}</span>
+                      <span className="admin-product-category">
+                        {product.isBulkOnly ? 'BTB · ' : 'BTC · '}
+                        {product.primaryCategory}
+                      </span>
                       <h2>{product.name}</h2>
                       <p className="admin-product-price">{formatPrice(product.price)} <small>{product.unitLabel}</small></p>
                       <p className="admin-product-description">{product.description}</p>

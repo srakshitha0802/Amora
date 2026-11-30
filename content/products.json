@@ -42,7 +42,8 @@
     "visualType": "gift-kit",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "ZOHO TEAM",
-    "imageUrl": "/assets/catalog/corporate-merchandise/executive-onboarding-kit.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/executive-onboarding-kit.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "basic-white-mug",
@@ -77,7 +78,7 @@
     "minOrderValue": 7164,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/white-ceramic-mug.jpg",
+    "image": "/assets/catalog/client given images/cups customised.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -86,7 +87,8 @@
     "visualType": "mug",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "AMORA COFFEE",
-    "imageUrl": "/assets/catalog/corporate-merchandise/white-ceramic-mug.jpg"
+    "imageUrl": "/assets/catalog/client given images/cups customised.png",
+    "businessModel": "BTB"
   },
   {
     "id": "black-patch-mug",
@@ -129,7 +131,8 @@
     "visualType": "mug",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "AMORA BLACK",
-    "imageUrl": "/assets/catalog/corporate-merchandise/black-patch-mug.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/black-patch-mug.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "notebook-pen-gift-set",
@@ -164,7 +167,7 @@
     "minOrderValue": 14364,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/notebook-pen-gift-set.jpg",
+    "image": "/assets/catalog/client given images/Dairy Set.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -173,7 +176,8 @@
     "visualType": "notebook",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "EXECUTIVE 2026",
-    "imageUrl": "/assets/catalog/corporate-merchandise/notebook-pen-gift-set.jpg"
+    "imageUrl": "/assets/catalog/client given images/Dairy Set.png",
+    "businessModel": "BTB"
   },
   {
     "id": "premium-lock-diary",
@@ -208,7 +212,7 @@
     "minOrderValue": 14364,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/premium-lock-diary.jpg",
+    "image": "/assets/catalog/client given images/dairy set brown.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -217,7 +221,8 @@
     "visualType": "notebook",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "DIARY 2026",
-    "imageUrl": "/assets/catalog/corporate-merchandise/premium-lock-diary.jpg"
+    "imageUrl": "/assets/catalog/client given images/dairy set brown.png",
+    "businessModel": "BTB"
   },
   {
     "id": "premium-laptop-sleeve",
@@ -252,7 +257,7 @@
     "minOrderValue": 14364,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/premium-laptop-sleeve.jpg",
+    "image": "/assets/catalog/client given images/belvo-laptop-bag.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -261,7 +266,8 @@
     "visualType": "bag",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "TECH WORKSPACE",
-    "imageUrl": "/assets/catalog/corporate-merchandise/premium-laptop-sleeve.jpg"
+    "imageUrl": "/assets/catalog/client given images/belvo-laptop-bag.png",
+    "businessModel": "BTB"
   },
   {
     "id": "corporate-backpack",
@@ -296,7 +302,7 @@
     "minOrderValue": 16164,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/corporate-backpack.jpg",
+    "image": "/assets/catalog/client given images/belvo-backpack.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -305,7 +311,8 @@
     "visualType": "bag",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "TECH GEAR",
-    "imageUrl": "/assets/catalog/corporate-merchandise/corporate-backpack.jpg"
+    "imageUrl": "/assets/catalog/client given images/belvo-backpack.png",
+    "businessModel": "BTB"
   },
   {
     "id": "fridge-magnets",
@@ -350,7 +357,8 @@
     "visualType": "magnet",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "AMORA MAGNET",
-    "imageUrl": "/assets/catalog/corporate-merchandise/fridge-magnets.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/fridge-magnets.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "hook-leather-keychain",
@@ -385,7 +393,7 @@
     "minOrderValue": 4644,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/hook-leather-keychain.jpg",
+    "image": "/assets/catalog/client given images/belvo-keychains.png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -394,7 +402,8 @@
     "visualType": "keychain",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "KEYCHAIN",
-    "imageUrl": "/assets/catalog/corporate-merchandise/hook-leather-keychain.jpg"
+    "imageUrl": "/assets/catalog/client given images/belvo-keychains.png",
+    "businessModel": "BTB"
   },
   {
     "id": "steel-shape-keychain",
@@ -439,7 +448,8 @@
     "visualType": "keychain",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "STEEL KEY",
-    "imageUrl": "/assets/catalog/corporate-merchandise/steel-shape-keychain.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/steel-shape-keychain.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "acrylic-keychain",
@@ -475,7 +485,7 @@
     "minOrderValue": 5364,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/acrylic-keychain.jpg",
+    "image": "/assets/catalog/client given images/Uv clear acrylic keychains.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -484,7 +494,8 @@
     "visualType": "keychain",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "ACRYLIC TAG",
-    "imageUrl": "/assets/catalog/corporate-merchandise/acrylic-keychain.jpg"
+    "imageUrl": "/assets/catalog/client given images/Uv clear acrylic keychains.jpeg",
+    "businessModel": "BTB"
   },
   {
     "id": "mobile-touch-pen",
@@ -528,7 +539,8 @@
     "visualType": "pen",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "TOUCH PEN",
-    "imageUrl": "/assets/catalog/corporate-merchandise/mobile-touch-pen.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/mobile-touch-pen.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "executive-metal-pen",
@@ -572,7 +584,8 @@
     "visualType": "pen",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "EXECUTIVE",
-    "imageUrl": "/assets/catalog/corporate-merchandise/executive-metal-pen.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/executive-metal-pen.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-mousepad",
@@ -615,7 +628,8 @@
     "visualType": "mousepad",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "AMORA CORP",
-    "imageUrl": "/assets/catalog/corporate-merchandise/standard-mousepad.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/standard-mousepad.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-round-mousepad",
@@ -658,7 +672,8 @@
     "visualType": "round-mousepad",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "STUDIO TEAM",
-    "imageUrl": "/assets/catalog/corporate-merchandise/round-mousepad.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/round-mousepad.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-keyboard-mat",
@@ -701,7 +716,8 @@
     "visualType": "keyboard-mat",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "DESIGNED FOR FOCUS",
-    "imageUrl": "/assets/catalog/corporate-merchandise/keyboard-mat.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/keyboard-mat.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-coffee-mug",
@@ -735,7 +751,7 @@
     "minOrderValue": 7164,
     "orderType": "bulk-only",
     "isBulkOnly": true,
-    "image": "/assets/catalog/corporate-merchandise/coffee-mug.jpg",
+    "image": "/assets/catalog/client given images/cup .png",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -744,7 +760,8 @@
     "visualType": "mug",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "WELCOME ABOARD",
-    "imageUrl": "/assets/catalog/corporate-merchandise/coffee-mug.jpg"
+    "imageUrl": "/assets/catalog/client given images/cup .png",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-sipper-bottle",
@@ -787,7 +804,8 @@
     "visualType": "sipper-bottle",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "TEAM VELOCITY",
-    "imageUrl": "/assets/catalog/corporate-merchandise/sipper-bottle-600ml.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/sipper-bottle-600ml.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "custom-printed-sports-bottle",
@@ -830,7 +848,8 @@
     "visualType": "sports-bottle",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "SUMMIT 2026",
-    "imageUrl": "/assets/catalog/corporate-merchandise/sports-bottle-750ml.jpg"
+    "imageUrl": "/assets/catalog/corporate-merchandise/sports-bottle-750ml.jpg",
+    "businessModel": "BTB"
   },
   {
     "id": "matte-polaroids-5",
@@ -861,7 +880,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Pack of 5 polaroids .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -870,7 +889,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "golden days",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Pack of 5 polaroids .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "matte-polaroids-8",
@@ -901,7 +921,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/pack of 8 Matte Polaroids .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -910,7 +930,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "summer memories",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/pack of 8 Matte Polaroids .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "matte-polaroids-16",
@@ -941,7 +962,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Pack of 16 Glossy Polaroids.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -950,7 +971,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "kalyan chapter",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Pack of 16 Glossy Polaroids.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "glossy-polaroids-5",
@@ -981,7 +1003,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Pack of 5 polaroids .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -990,7 +1012,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "city lights",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Pack of 5 polaroids .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "glossy-polaroids-8",
@@ -1021,7 +1044,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/pack of 8 Matte Polaroids .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1030,7 +1053,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "sunshine days",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/pack of 8 Matte Polaroids .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "glossy-polaroids-16",
@@ -1061,7 +1085,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Pack of 16 Glossy Polaroids.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1070,7 +1094,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "the journey",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Pack of 16 Glossy Polaroids.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "kpop-group-pack",
@@ -1102,7 +1127,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/K-Pop Group Pack.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1111,7 +1136,8 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "IDOL EDITION",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/K-Pop Group Pack.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "film-strips-3",
@@ -1142,7 +1168,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Flim Strips (Set of 3).jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1151,7 +1177,8 @@
     "visualType": "photostrips-letters",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "CINEMA 35MM",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Flim Strips (Set of 3).jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "spotify-couple-photo-frame",
@@ -1195,7 +1222,8 @@
     "visualType": "photo-frame",
     "defaultAccent": "#DDBB72",
     "defaultSampleText": "Soch Na Sake · Airlift",
-    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg"
+    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "personalised-photo-cushion",
@@ -1237,7 +1265,8 @@
     "visualType": "cushion",
     "defaultAccent": "#702D58",
     "defaultSampleText": "MEMORIES WITH YOU",
-    "imageUrl": "/assets/catalog/b2c/personalised-gifts.jpg"
+    "imageUrl": "/assets/catalog/b2c/personalised-gifts.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "spotify-polaroids-3",
@@ -1269,7 +1298,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/spotify-frame.jpg",
+    "image": "/assets/catalog/Spotify polaroids set of 3.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1278,7 +1307,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#25D366",
     "defaultSampleText": "our song · 02:14",
-    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg"
+    "imageUrl": "/assets/catalog/Spotify polaroids set of 3.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "spotify-polaroids-5",
@@ -1310,7 +1340,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/spotify-frame.jpg",
+    "image": "/assets/catalog/Spotify polaroids set of 5.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1319,7 +1349,8 @@
     "visualType": "polaroids",
     "defaultAccent": "#25D366",
     "defaultSampleText": "soundtrack of us",
-    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg"
+    "imageUrl": "/assets/catalog/Spotify polaroids set of 5.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "photobooth-strips-3",
@@ -1351,7 +1382,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/polaroids.jpg",
+    "image": "/assets/catalog/Flim Strips (Set of 3).jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1360,7 +1391,8 @@
     "visualType": "photostrips-letters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "always & forever",
-    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
+    "imageUrl": "/assets/catalog/Flim Strips (Set of 3).jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "goofy-cat-stickers",
@@ -1391,7 +1423,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/Goofy cat stickers.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1400,7 +1432,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "cat vibes",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/Goofy cat stickers.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "demon-slayer-stickers",
@@ -1431,7 +1464,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/Demon slayer stickers.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1440,7 +1473,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "slayer pack",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/Demon slayer stickers.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "cool-laptop-stickers",
@@ -1471,7 +1505,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/Cool laptop stickers.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1480,7 +1514,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "build cool things",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/Cool laptop stickers.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "bts-stickers",
@@ -1511,7 +1546,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/BTS stickers.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1520,7 +1555,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#D8C6E6",
     "defaultSampleText": "Borahae",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/BTS stickers.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "aesthetic-stickers-transparent",
@@ -1551,7 +1587,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/Aesthetic stickers transparent .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1560,7 +1596,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "clear dreams",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/Aesthetic stickers transparent .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "one-piece-stickers-transparent",
@@ -1591,7 +1628,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/one piece sticker anime .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1600,7 +1637,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "straw hat pack",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/one piece sticker anime .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "custom-stickers-transparent",
@@ -1632,7 +1670,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/stickers.jpg",
+    "image": "/assets/catalog/custom stickers transparent.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1641,7 +1679,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "your logo here",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/custom stickers transparent.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "custom-stickers-paper",
@@ -1682,7 +1721,8 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "bespoke pack",
-    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "page-whisper",
@@ -1714,7 +1754,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/bookmarks.jpg",
+    "image": "/assets/catalog/Page whisper bookmark .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1723,7 +1763,8 @@
     "visualType": "bookmark",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "One more chapter",
-    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
+    "imageUrl": "/assets/catalog/Page whisper bookmark .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "velour-mark",
@@ -1763,7 +1804,8 @@
     "visualType": "bookmark",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "read slowly",
-    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
+    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "whispered-duo",
@@ -1795,7 +1837,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/bookmarks.jpg",
+    "image": "/assets/catalog/Whispered duo bookmarks .jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1804,7 +1846,8 @@
     "visualType": "bookmark",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "together in stories",
-    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
+    "imageUrl": "/assets/catalog/Whispered duo bookmarks .jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "classic-matte-duo",
@@ -1835,7 +1878,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "/assets/catalog/b2c/bookmarks.jpg",
+    "image": "/assets/catalog/Classic Matte Duo Bookmarks.jpeg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1844,7 +1887,8 @@
     "visualType": "bookmark",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "still turning pages",
-    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
+    "imageUrl": "/assets/catalog/Classic Matte Duo Bookmarks.jpeg",
+    "businessModel": "BTC"
   },
   {
     "id": "a3-matte-grande",
@@ -1884,7 +1928,8 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "GRANDE MATTE",
-    "imageUrl": "/assets/catalog/b2c/posters.jpg"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "a4-glossy-vivid",
@@ -1924,7 +1969,8 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "VIVID GLOSS",
-    "imageUrl": "/assets/catalog/b2c/posters.jpg"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg",
+    "businessModel": "BTC"
   },
   {
     "id": "a3-glossy-grande",
@@ -1964,6 +2010,411 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "GRANDE GLOSS",
-    "imageUrl": "/assets/catalog/b2c/posters.jpg"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg",
+    "businessModel": "BTC"
+  },
+  {
+    "id": "belvo-black-folio",
+    "name": "Belvo Executive Black Folio & Messenger Bag",
+    "shortName": "Belvo Black Folio",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Executive vegan leather folio case with padded 15.6\" laptop compartment, brushed metallic hardware, reinforced handles, and detachable shoulder strap. Ideal for C-suite and leadership onboarding.",
+    "specifications": [
+      "Premium structured matte black vegan leather",
+      "Padded shock-absorbent 15.6\" laptop compartment",
+      "Internal organizer pockets for cables, phone and pens",
+      "Detachable padded nylon shoulder strap with metal clips",
+      "MOQ: 36 pieces"
+    ],
+    "specs": [
+      "MOQ: 36 Pieces",
+      "Fits up to 15.6\" Laptops",
+      "Water-Resistant Vegan Leather",
+      "Laser-Etched Metal Brand Plate"
+    ],
+    "price": 699,
+    "currency": "INR",
+    "priceUnit": "piece",
+    "priceLabel": "₹699 / pc",
+    "unitPriceEstimate": 699,
+    "unitLabel": "per piece",
+    "moq": 36,
+    "minOrderValue": 25164,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/belvo-black.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Embossed debossing or laser-engraved metal plaque with your corporate logo.",
+    "visualType": "bag",
+    "defaultAccent": "#2E2A32",
+    "defaultSampleText": "BELVO EXECUTIVE",
+    "imageUrl": "/assets/catalog/client given images/belvo-black.png"
+  },
+  {
+    "id": "belvo-brown-bag",
+    "name": "Belvo Executive Cognac Brown Leather Bag",
+    "shortName": "Belvo Brown Bag",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Heritage cognac tan brown executive messenger bag crafted from supple high-grade faux leather with antique brass finish fittings and dual front organizer pockets.",
+    "specifications": [
+      "Heritage cognac tan brown faux leather finish",
+      "Dual quick-access front storage pockets",
+      "Antique brass heavy-duty hardware",
+      "Dedicated tablet and notebook partition",
+      "MOQ: 36 pieces"
+    ],
+    "specs": [
+      "MOQ: 36 Pieces",
+      "Heritage Cognac Tan Finish",
+      "Dual Front Pockets",
+      "Debossed Corporate Branding"
+    ],
+    "price": 699,
+    "currency": "INR",
+    "priceUnit": "piece",
+    "priceLabel": "₹699 / pc",
+    "unitPriceEstimate": 699,
+    "unitLabel": "per piece",
+    "moq": 36,
+    "minOrderValue": 25164,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/belvo-brown.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Deep heat-debossed corporate logo stamp on central leather panel.",
+    "visualType": "bag",
+    "defaultAccent": "#8B5A2B",
+    "defaultSampleText": "AMORA STUDIO",
+    "imageUrl": "/assets/catalog/client given images/belvo-brown.png"
+  },
+  {
+    "id": "belvo-tote-black",
+    "name": "Belvo Signature Canvas & Leather Tote (Midnight Black)",
+    "shortName": "Belvo Black Tote",
+    "category": "Corporate Merchandise",
+    "categories": [
+      "Corporate Merchandise",
+      "Personalised Gifts"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Heavyweight structured cotton canvas tote bag with reinforced vegan leather base and sturdy shoulder drop straps in elegant midnight black. Available for both bulk corporate offsites and individual gifting.",
+    "specifications": [
+      "450 GSM heavy structured cotton canvas",
+      "Reinforced spill-proof PU leather base",
+      "Interior zippered slip pocket for valuables",
+      "Screen printed or embroidered logo finish"
+    ],
+    "specs": [
+      "MOQ: 1 piece (BTC) / 36+ pcs (BTB)",
+      "450 GSM Heavyweight Canvas",
+      "PU Leather Reinforced Base",
+      "Dual Handles and Zip Closure"
+    ],
+    "price": 399,
+    "currency": "INR",
+    "priceUnit": "piece",
+    "priceLabel": "₹399 / pc",
+    "unitPriceEstimate": 399,
+    "unitLabel": "per piece",
+    "moq": 1,
+    "minOrderValue": 399,
+    "orderType": "any",
+    "isBulkOnly": false,
+    "businessModel": "BOTH",
+    "image": "/assets/catalog/client given images/belvo-tote-black.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "custom-order",
+    "customisationInfo": "High-density screen print, embroidery, or heat transfer film artwork.",
+    "visualType": "bag",
+    "defaultAccent": "#2E2A32",
+    "defaultSampleText": "BELVO TOTE",
+    "imageUrl": "/assets/catalog/client given images/belvo-tote-black.png"
+  },
+  {
+    "id": "belvo-tote-cream",
+    "name": "Belvo Signature Canvas & Leather Tote (Oatmeal Cream)",
+    "shortName": "Belvo Cream Tote",
+    "category": "Corporate Merchandise",
+    "categories": [
+      "Corporate Merchandise",
+      "Personalised Gifts"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Bespoke aesthetic oatmeal cream canvas tote with warm tan vegan leather base and trim. Perfect everyday tote for conferences, college events, and weekend retreats.",
+    "specifications": [
+      "Natural oatmeal undyed cotton canvas body",
+      "Warm tan vegan leather reinforced bottom",
+      "Dual comfortable cotton-webbing shoulder straps",
+      "Eco-friendly sustainable styling"
+    ],
+    "specs": [
+      "MOQ: 1 piece (BTC) / 36+ pcs (BTB)",
+      "Natural Oatmeal Canvas",
+      "Vegan Tan Leather Accents",
+      "Eco-Friendly Everyday Carry"
+    ],
+    "price": 399,
+    "currency": "INR",
+    "priceUnit": "piece",
+    "priceLabel": "₹399 / pc",
+    "unitPriceEstimate": 399,
+    "unitLabel": "per piece",
+    "moq": 1,
+    "minOrderValue": 399,
+    "orderType": "any",
+    "isBulkOnly": false,
+    "businessModel": "BOTH",
+    "image": "/assets/catalog/client given images/belvo-tote-cream.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "custom-order",
+    "customisationInfo": "Water-based eco pigment screen print or custom monogram patch.",
+    "visualType": "bag",
+    "defaultAccent": "#C88DA0",
+    "defaultSampleText": "AMORA LIVING",
+    "imageUrl": "/assets/catalog/client given images/belvo-tote-cream.png"
+  },
+  {
+    "id": "dairy-set-grey",
+    "name": "Executive Slate Grey Textured Diary & Stylus Pen Set",
+    "shortName": "Grey Diary & Pen Set",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Sleek cross-hatch textured slate grey A5 diary featuring 192 ruled 80 GSM pages, ribbon bookmark, elastic closure band, and a matching metallic ballpoint pen in an executive gift box.",
+    "specifications": [
+      "Textured cross-hatch PU hardcover in slate grey",
+      "192 ruled archival 80 GSM ivory sheets",
+      "Integrated satin ribbon bookmark and elastic closure",
+      "Matching matte grey metal ballpoint pen included",
+      "MOQ: 36 pieces"
+    ],
+    "specs": [
+      "MOQ: 36 Sets",
+      "A5 Size · 192 Ruled Pages",
+      "Slate Grey Textured Hardcover",
+      "Executive Metal Pen Included"
+    ],
+    "price": 399,
+    "currency": "INR",
+    "priceUnit": "set",
+    "priceLabel": "₹399 / set",
+    "unitPriceEstimate": 399,
+    "unitLabel": "per set",
+    "moq": 36,
+    "minOrderValue": 14364,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/dairy set grey .png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Blind debossing, foil stamping (gold/silver), or UV color logo printing on diary cover.",
+    "visualType": "notebook",
+    "defaultAccent": "#584F5E",
+    "defaultSampleText": "AMORA STUDIO",
+    "imageUrl": "/assets/catalog/client given images/dairy set grey .png"
+  },
+  {
+    "id": "dairy-set-another",
+    "name": "Executive Hardbound Onyx Journal & Signature Pen Set",
+    "shortName": "Onyx Journal Gift Set",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Executive hardbound onyx black journal paired with a gold-accented precision twist metal pen, presented in a tailored gift box. Designed for boardrooms, delegates, and annual leadership summits.",
+    "specifications": [
+      "Hardbound onyx black cover with rounded corners",
+      "200 acid-free smooth ivory writing pages",
+      "Gold-trimmed twist metal ballpoint pen",
+      "Presentation box ready for gifting",
+      "MOQ: 36 pieces"
+    ],
+    "specs": [
+      "MOQ: 36 Sets",
+      "200 Acid-Free Pages",
+      "Gold-Trimmed Twist Pen",
+      "Tailored Gift Box"
+    ],
+    "price": 429,
+    "currency": "INR",
+    "priceUnit": "set",
+    "priceLabel": "₹429 / set",
+    "unitPriceEstimate": 429,
+    "unitLabel": "per set",
+    "moq": 36,
+    "minOrderValue": 15444,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/dairy set another.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Metallic gold/silver foil hot stamping or precision UV digital printing.",
+    "visualType": "notebook",
+    "defaultAccent": "#2E2A32",
+    "defaultSampleText": "EXECUTIVE 2026",
+    "imageUrl": "/assets/catalog/client given images/dairy set another.png"
+  },
+  {
+    "id": "steel-cup-tumbler",
+    "name": "Stainless Steel Insulated Travel Tumbler Cup",
+    "shortName": "Steel Tumbler Cup",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Double-walled vacuum insulated stainless steel desk cup with splash-proof lid. Keeps coffee steaming hot for 6 hours or iced tea cold for 12 hours.",
+    "specifications": [
+      "304 food-grade double-wall stainless steel",
+      "380ml ergonomic desk capacity",
+      "BPA-free clear splash-resistant slider lid",
+      "Sweat-proof powder-coated body",
+      "MOQ: 36 pieces"
+    ],
+    "specs": [
+      "MOQ: 36 Pieces",
+      "Double-Walled Vacuum 304 Steel",
+      "380ml Desk Capacity",
+      "Laser Engraving or UV Print"
+    ],
+    "price": 349,
+    "currency": "INR",
+    "priceUnit": "piece",
+    "priceLabel": "₹349 / pc",
+    "unitPriceEstimate": 349,
+    "unitLabel": "per piece",
+    "moq": 36,
+    "minOrderValue": 12564,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/steel cup.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Precision permanent laser engraving or full-colour 360 UV rotary printing.",
+    "visualType": "sipper-bottle",
+    "defaultAccent": "#6D2E58",
+    "defaultSampleText": "AMORA SIP",
+    "imageUrl": "/assets/catalog/client given images/steel cup.png"
+  },
+  {
+    "id": "cups-customised-set",
+    "name": "Customised Ceramic Duo Cups & Mugs Gift Set",
+    "shortName": "Custom Duo Cups Set",
+    "category": "corporate-merchandise",
+    "categories": [
+      "Corporate Merchandise"
+    ],
+    "primaryCategory": "Corporate Merchandise",
+    "description": "Pair of custom-printed high-grade ceramic mugs with matching handles and interior glaze, packaged in a reinforced presentation twin-box with protective foam cutouts.",
+    "specifications": [
+      "Two Grade A++ 330ml ceramic mugs",
+      "Full-bleed 360-degree sublimation printing",
+      "Microwave safe, dishwasher safe, fade-resistant",
+      "Twin-pack presentation packaging",
+      "MOQ: 36 sets"
+    ],
+    "specs": [
+      "MOQ: 36 Sets (72 Mugs)",
+      "Set of 2 Ceramic Mugs",
+      "Full-Bleed Vibrant Sublimation",
+      "Twin Presentation Packaging"
+    ],
+    "price": 399,
+    "currency": "INR",
+    "priceUnit": "set",
+    "priceLabel": "₹399 / set",
+    "unitPriceEstimate": 399,
+    "unitLabel": "per set",
+    "moq": 36,
+    "minOrderValue": 14364,
+    "orderType": "bulk-only",
+    "isBulkOnly": true,
+    "businessModel": "BTB",
+    "image": "/assets/catalog/client given images/cups customised.png",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "bulk-order",
+    "customisationInfo": "Full-bleed photographic sublimation print or crisp 2-color vector branding.",
+    "visualType": "mug",
+    "defaultAccent": "#C88DA0",
+    "defaultSampleText": "HIS & HERS",
+    "imageUrl": "/assets/catalog/client given images/cups customised.png"
+  },
+  {
+    "id": "glossy-polaroids-11",
+    "name": "Pack of 11 Glossy Polaroids",
+    "shortName": "11 Glossy Polaroids",
+    "category": "Polaroids & Photo Products",
+    "categories": [
+      "Polaroids & Photo Products"
+    ],
+    "primaryCategory": "Polaroids & Photo Products",
+    "description": "Curated set of 11 ultra-glossy mini polaroid prints on thick 300 GSM photo cardstock with authentic vintage white border and optional printed dates or captions.",
+    "specifications": [
+      "11 authentic mini polaroid format prints (3.5\" x 4.25\")",
+      "300 GSM high-gloss photo paper stock with vivid color reproduction",
+      "Handcrafted packaging with signature wax seal & ribbon",
+      "No minimum order quantity · Single pack orders welcomed"
+    ],
+    "specs": [
+      "Set of 11 Mini Polaroids",
+      "300 GSM Ultra-Gloss Stock",
+      "Signature Wax-Seal Packing",
+      "No Minimum Order (BTC)"
+    ],
+    "price": 219,
+    "currency": "INR",
+    "priceUnit": "pack",
+    "priceLabel": "₹219 / pack",
+    "unitPriceEstimate": 219,
+    "unitLabel": "per pack",
+    "moq": 1,
+    "minOrderValue": 219,
+    "orderType": "personal-only",
+    "isBulkOnly": false,
+    "businessModel": "BTC",
+    "image": "/assets/catalog/pack of 11 glossy polaroids.jpeg",
+    "imageType": "actual-product-photo",
+    "shippingIncluded": false,
+    "priceStatus": "provided",
+    "enquiryType": "individual-order",
+    "customisationInfo": "Upload your 11 favourite photos; optional date notes and captions printed below each photo.",
+    "visualType": "polaroids",
+    "defaultAccent": "#6D2E58",
+    "defaultSampleText": "Memories 2026",
+    "imageUrl": "/assets/catalog/pack of 11 glossy polaroids.jpeg"
   }
 ]

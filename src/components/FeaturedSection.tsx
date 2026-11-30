@@ -5,6 +5,7 @@ import { WHATSAPP_CATALOG_URL } from '../data/products';
 import { playTactileClick } from '../utils/audio';
 
 interface FeaturedSectionProps {
+  products?: any;
   onExplorePersonal: () => void;
   onExploreCorporate: () => void;
   onJumpToCategory: (category: ProductCategory, mode?: OrderMode) => void;
@@ -26,16 +27,114 @@ const B2B_HIGHLIGHT_KIT = {
     'Premium Hook Leather Keychain with Engraved Metal Bar',
     'Solid Metal Adjustable Mobile / Desk Stand',
   ],
-  tag: 'Top Most Highlight · 100% Customisable',
+  tag: 'BTB Top Highlight · 100% Customisable',
 };
 
 const B2B_CONFIRMED_ITEMS = [
   {
-    name: 'A++ White Ceramic Mug',
+    name: 'Multipurpose Corporate Backpack',
+    price: '₹449 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/belvo-backpack.png',
+    tag: 'Belvo Executive · Dual Pocket',
+  },
+  {
+    name: 'Premium PU Laptop Sleeve (15.6")',
+    price: '₹399 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/belvo-laptop-bag.png',
+    tag: 'Belvo Water-Resistant Sleeve',
+  },
+  {
+    name: 'Executive Notebook & Pen Set',
+    price: '₹399 / set',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/Dairy Set.png',
+    tag: 'Luxury Hamper · Pen & Box',
+  },
+  {
+    name: 'Premium Lock Diary (232 Pgs)',
+    price: '₹399 / set',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/dairy set brown.png',
+    tag: 'Brass Clasp · Pen Included',
+  },
+  {
+    name: 'Custom Printed Coffee Mug',
     price: '₹199 / pc',
     moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/white-ceramic-mug.jpg',
-    tag: 'Grade A++ · Basic White Mug',
+    image: '/assets/catalog/client given images/cup .png',
+    tag: 'Ceramic Studio Desk Mug',
+  },
+  {
+    name: 'Customised Ceramic Duo Cups Set',
+    price: '₹399 / set',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/cups customised.png',
+    tag: 'Dual Tone Twin Presentation Box',
+  },
+  {
+    name: 'Stainless Steel Insulated Tumbler',
+    price: '₹349 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/steel cup.png',
+    tag: 'Double-Wall Vacuum 304 Steel',
+  },
+  {
+    name: 'Belvo Executive Black Folio Bag',
+    price: '₹699 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/belvo-black.png',
+    tag: 'Executive Padded 15.6" Folio',
+  },
+  {
+    name: 'Belvo Executive Cognac Brown Bag',
+    price: '₹699 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/belvo-brown.png',
+    tag: 'Heritage Tan Faux Leather',
+  },
+  {
+    name: 'Executive Slate Grey Diary Set',
+    price: '₹399 / set',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/dairy set grey .png',
+    tag: 'Textured Slate Grey Hardcover',
+  },
+  {
+    name: 'Executive Onyx Journal & Pen Set',
+    price: '₹429 / set',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/dairy set another.png',
+    tag: 'Hardbound Onyx · Gold Trim Twist Pen',
+  },
+  {
+    name: 'Premium Hook Leather Keychain',
+    price: '₹129 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/belvo-keychains.png',
+    tag: 'Belvo Carabiner · Laser Engraved',
+  },
+  {
+    name: 'Personalised UV Acrylic Keychain',
+    price: '₹149 / pc',
+    moq: 'MOQ: 36 pcs',
+    image: '/assets/catalog/client given images/Uv clear acrylic keychains.jpeg',
+    tag: 'Clear Optical Acrylic Charm',
+  },
+  {
+    name: 'Belvo Structured Canvas Tote (Black)',
+    price: '₹399 / pc',
+    moq: 'MOQ: 36 pcs (BTB) / 1 pc (BTC)',
+    image: '/assets/catalog/client given images/belvo-tote-black.png',
+    tag: 'Heavyweight Canvas · Leather Base',
+  },
+  {
+    name: 'Belvo Structured Canvas Tote (Cream)',
+    price: '₹399 / pc',
+    moq: 'MOQ: 36 pcs (BTB) / 1 pc (BTC)',
+    image: '/assets/catalog/client given images/belvo-tote-cream.png',
+    tag: 'Natural Oatmeal Canvas & Tan Trim',
   },
   {
     name: 'Imported Black Patch Mug',
@@ -45,74 +144,25 @@ const B2B_CONFIRMED_ITEMS = [
     tag: 'Dual Tone Photo Window',
   },
   {
-    name: 'Executive Notebook & Pen Set',
-    price: '₹399 / set',
+    name: 'Custom Printed Sipper Bottle',
+    price: '₹349 / pc',
     moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/notebook-pen-gift-set.jpg',
-    tag: 'Textured Linen · Pen & Box',
+    image: '/assets/catalog/corporate-merchandise/sipper-bottle-600ml.jpg',
+    tag: 'Matte Aluminum 600ml',
   },
   {
-    name: 'Premium Lock Diary (232 Pgs)',
-    price: '₹399 / set',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/premium-lock-diary.jpg',
-    tag: 'Brass Buckle Clasp · Pen Included',
-  },
-  {
-    name: 'Premium PU Laptop Sleeve (15.6")',
+    name: 'Custom Printed Sports Bottle',
     price: '₹399 / pc',
     moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/premium-laptop-sleeve.jpg',
-    tag: 'Water-Resistant · Top Handles',
+    image: '/assets/catalog/corporate-merchandise/sports-bottle-750ml.jpg',
+    tag: '750ml High-Capacity Stainless',
   },
   {
-    name: 'Multipurpose Corporate Backpack',
+    name: 'Custom Printed Table / Desk Mat',
     price: '₹449 / pc',
     moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/corporate-backpack.jpg',
-    tag: 'Laptop Compartment · Dual Pocket',
-  },
-  {
-    name: 'MDF Sublimation Fridge Magnets',
-    price: '₹149 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/fridge-magnets.jpg',
-    tag: 'Any Custom Silhouette Possible',
-  },
-  {
-    name: 'Mobile Touch Stylus Pen',
-    price: '₹99 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/mobile-touch-pen.jpg',
-    tag: '2-in-1 Pen & Touch Stylus',
-  },
-  {
-    name: 'Executive Metal Ball Pen',
-    price: '₹69 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/executive-metal-pen.jpg',
-    tag: 'Solid Metal · Laser Engraved',
-  },
-  {
-    name: 'Premium Hook Leather Keychain',
-    price: '₹129 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/hook-leather-keychain.jpg',
-    tag: 'Carabiner Clasp · Maroon & Black',
-  },
-  {
-    name: 'Stainless Steel Shape Keychain',
-    price: '₹179 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/steel-shape-keychain.jpg',
-    tag: '304 Steel · Laser Cut Silhouette',
-  },
-  {
-    name: 'Personalised UV Acrylic Keychain',
-    price: '₹149 / pc',
-    moq: 'MOQ: 36 pcs',
-    image: '/assets/catalog/corporate-merchandise/acrylic-keychain.jpg',
-    tag: 'Clear Optical Acrylic · Tassel Charm',
+    image: '/assets/catalog/corporate-merchandise/keyboard-mat.jpg',
+    tag: 'Stitched Edge Anti-Skid Rubber',
   },
 ];
 
@@ -124,44 +174,51 @@ const B2C_CATEGORIES: Array<{
   image: string;
 }> = [
   {
-    title: 'Spotify Couple Frame',
-    subtitle: 'Golden standing frame with scannable Spotify waveform & photo',
-    policy: 'No MOQ · Custom Song',
+    title: 'Polaroids & Photo Prints',
+    subtitle: 'Warm vintage matte & glossy polaroid packs, mini prints & strips',
+    policy: 'BTC · No MOQ · From ₹125',
+    category: 'Polaroids & Photo Products',
+    image: '/assets/catalog/pack of 8 Matte Polaroids .jpeg',
+  },
+  {
+    title: 'Spotify Keepsake Suite',
+    subtitle: 'Golden standing acrylic frames & scannable song waveform polaroids',
+    policy: 'BTC · No MOQ · Custom Song',
     category: 'Personalised Gifts',
     image: '/assets/catalog/b2c/spotify-frame.jpg',
   },
   {
-    title: 'Polaroids & Photo Products',
-    subtitle: 'Warm acrylic LED plaques, vintage-bordered prints & strips',
-    policy: 'No MOQ · From ₹125',
-    category: 'Polaroids & Photo Products',
-    image: '/assets/catalog/b2c/polaroids.jpg',
+    title: 'Aesthetic & Anime Stickers',
+    subtitle: 'Waterproof kiss-cut vinyl stickers (BTS, Demon Slayer, One Piece, Cats)',
+    policy: 'BTC · No MOQ · From ₹89',
+    category: 'Stickers',
+    image: '/assets/catalog/Aesthetic stickers transparent .jpeg',
   },
   {
-    title: 'Personalised Gifts',
-    subtitle: 'Glow LED photo cushions & bespoke memory keepsakes',
-    policy: 'No MOQ · Customised',
+    title: 'Bookmarks & Reading Accents',
+    subtitle: 'Classic matte duo bookmarks, page whisper quotes & satin tassels',
+    policy: 'BTC · No MOQ · From ₹99',
+    category: 'Bookmarks & Stationery',
+    image: '/assets/catalog/Classic Matte Duo Bookmarks.jpeg',
+  },
+  {
+    title: 'Film Strips (Set of 3)',
+    subtitle: 'Triple-frame vintage memory film strips on archival cardstock',
+    policy: 'BTC · No MOQ · From ₹149',
+    category: 'Polaroids & Photo Products',
+    image: '/assets/catalog/Flim Strips (Set of 3).jpeg',
+  },
+  {
+    title: 'Personalised Warm Photo Cushion',
+    subtitle: 'Ambient LED glow photo cushion with soft plush velvet finish',
+    policy: 'BTC · No MOQ · Customised',
     category: 'Personalised Gifts',
     image: '/assets/catalog/b2c/personalised-gifts.jpg',
   },
   {
-    title: 'Stickers & Decals',
-    subtitle: 'Waterproof kiss-cut matte & clear vinyl for laptops & mugs',
-    policy: 'No MOQ · From ₹89',
-    category: 'Stickers',
-    image: '/assets/catalog/b2c/stickers.jpg',
-  },
-  {
-    title: 'Bookmarks & Stationery',
-    subtitle: 'Resin floral & 300 GSM cotton cards with silk satin tassels',
-    policy: 'No MOQ · From ₹99',
-    category: 'Bookmarks & Stationery',
-    image: '/assets/catalog/b2c/bookmarks.jpg',
-  },
-  {
     title: 'Posters & Wall Art',
     subtitle: 'Gallery aesthetic matte & velvet silk framed wall art prints',
-    policy: 'No MOQ · From ₹149',
+    policy: 'BTC · No MOQ · From ₹149',
     category: 'Posters & Prints',
     image: '/assets/catalog/b2c/posters.jpg',
   },
@@ -389,7 +446,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
               </p>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#6D2E58]/15 text-[#C88DA0] border border-[#6D2E58]/20 self-start sm:self-auto">
-              12 Confirmed Products
+              {B2B_CONFIRMED_ITEMS.length} Confirmed Products
             </span>
           </div>
 
@@ -402,8 +459,13 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                   isDark ? 'bg-black/25 border-white/10' : 'bg-[#F8F4EA]/60 border-[#6D2E58]/15'
                 }`}
               >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-black/10">
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-white/40 dark:bg-black/20 flex items-center justify-center p-2">
+                  <img
+                    src={encodeURI(item.image)}
+                    alt={item.name}
+                    className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
+                    loading="lazy"
+                  />
                   <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold bg-[#6D2E58]/90 text-[#F8F4EA] shadow-xs">
                     {item.moq}
                   </span>

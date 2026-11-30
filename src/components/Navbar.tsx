@@ -144,15 +144,44 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => handleNav('shop')}
-              className={`relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${activeSection === 'shop'
-                ? isDark
-                  ? 'text-[#F8F1E9] font-bold'
-                  : 'text-[#34232F] font-bold'
-                : isDark
+              onClick={() => handleNav('keepsakes')}
+              className={`relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeSection === 'home'
+                  ? isDark
+                    ? 'text-[#F8F1E9]/75 hover:text-white hover:bg-white/10'
+                    : 'text-[#76636D] hover:text-[#34232F] hover:bg-[#702D58]/10'
+                  : isDark
                   ? 'text-[#F8F1E9]/75 hover:text-white hover:bg-white/10'
                   : 'text-[#76636D] hover:text-[#34232F] hover:bg-[#702D58]/10'
-                }`}
+              }`}
+            >
+              <span>BTC Keepsakes</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('corporate')}
+              className={`relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
+                isDark
+                  ? 'text-[#F8F1E9]/75 hover:text-white hover:bg-white/10'
+                  : 'text-[#76636D] hover:text-[#34232F] hover:bg-[#702D58]/10'
+              }`}
+            >
+              <span>BTB Corporate</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('shop')}
+              className={`relative px-3.5 py-1.5 text-xs uppercase tracking-wider font-semibold rounded-full transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
+                activeSection === 'shop'
+                  ? isDark
+                    ? 'text-[#F8F1E9] font-bold'
+                    : 'text-[#34232F] font-bold'
+                  : isDark
+                  ? 'text-[#F8F1E9]/75 hover:text-white hover:bg-white/10'
+                  : 'text-[#76636D] hover:text-[#34232F] hover:bg-[#702D58]/10'
+              }`}
             >
               <span>Catalog</span>
               {activeSection === 'shop' && (
@@ -293,11 +322,31 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
+              onClick={() => handleNav('keepsakes')}
+              className={`text-left px-4 py-2.5 text-sm font-medium rounded-xl transition-colors ${
+                isDark ? 'hover:bg-white/10 text-[#F8F1E9]' : 'hover:bg-[#702D58]/10 text-[#34232F]'
+              }`}
+            >
+              BTC Keepsakes (No MOQ)
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('corporate')}
+              className={`text-left px-4 py-2.5 text-sm font-medium rounded-xl transition-colors ${
+                isDark ? 'hover:bg-white/10 text-[#F8F1E9]' : 'hover:bg-[#702D58]/10 text-[#34232F]'
+              }`}
+            >
+              BTB Corporate Studio (MOQ 36+)
+            </button>
+
+            <button
+              type="button"
               onClick={() => handleNav('shop')}
               className={`text-left px-4 py-2.5 text-sm font-medium rounded-xl transition-colors flex items-center justify-between ${isDark ? 'hover:bg-white/10 text-[#F8F1E9]' : 'hover:bg-[#702D58]/10 text-[#34232F]'
                 }`}
             >
-              <span>Catalog</span>
+              <span>Full Catalog</span>
               {shortlistCount > 0 && (
                 <span className="w-5 h-5 rounded-full bg-[#702D58] text-[#F8F1E9] font-bold text-xs flex items-center justify-center">
                   {shortlistCount}

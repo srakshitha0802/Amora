@@ -125,11 +125,11 @@ export const KeepsakeShowcase: React.FC<KeepsakeShowcaseProps> = ({
               >
                 <div>
                   {/* Photo area */}
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-black/10">
+                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-white/40 dark:bg-black/20 flex items-center justify-center p-2">
                     <img
-                      src={imageSrc}
+                      src={encodeURI(imageSrc)}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = '/assets/catalog/b2c/polaroids.jpg';
@@ -139,8 +139,8 @@ export const KeepsakeShowcase: React.FC<KeepsakeShowcaseProps> = ({
                     {/* Top Badge Overlay */}
                     <div className="absolute top-3 left-3">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#6D2E58] border border-[#6D2E58]/20 text-[11px] font-semibold shadow-sm backdrop-blur-md">
-                        <Heart className="w-3 h-3 text-[#C88DA0] fill-[#C88DA0]" />
-                        <span>No Minimum Order</span>
+                        <Heart className="w-3 h-3 text-[#25D366] fill-[#25D366]" />
+                        <span>BTC · No MOQ (From 1 pc)</span>
                       </span>
                     </div>
 

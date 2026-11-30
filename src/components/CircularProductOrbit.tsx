@@ -320,11 +320,16 @@ export const CircularProductOrbit: React.FC<CircularProductOrbitProps> = ({
                   }`}
                 >
                   {/* Product Photography Container */}
-                  <div className="relative w-full h-[58%] rounded-2xl overflow-hidden bg-black/10">
+                  <div className="relative w-full h-[58%] rounded-2xl overflow-hidden bg-white/50 dark:bg-black/20 flex items-center justify-center p-2">
                     <img
-                      src={imageSrc}
+                      src={encodeURI(imageSrc)}
                       alt={product.name}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      className={`w-full h-full ${
+                        imageSrc.toLowerCase().includes('.png') ||
+                        imageSrc.toLowerCase().includes('client given')
+                          ? 'object-contain p-1'
+                          : 'object-cover'
+                      } transition-transform duration-500 hover:scale-105`}
                       loading="lazy"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
@@ -346,14 +351,14 @@ export const CircularProductOrbit: React.FC<CircularProductOrbitProps> = ({
                             <span className="material-symbols-outlined text-[11px] text-[#EBC5CC]">
                               inventory_2
                             </span>
-                            <span>MOQ: 36</span>
+                            <span>BTB · MOQ 36+</span>
                           </>
                         ) : (
                           <>
                             <span className="material-symbols-outlined fill text-[11px] text-[#C77F98]">
                               favorite
                             </span>
-                            <span>No MOQ</span>
+                            <span>BTC · No MOQ</span>
                           </>
                         )}
                       </span>

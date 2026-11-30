@@ -17,10 +17,10 @@ interface ShopSectionProps {
   theme?: 'dark' | 'light';
 }
 
-const ORDER_MODES: Array<{ id: OrderMode; label: string }> = [
-  { id: 'all', label: 'All Products' },
-  { id: 'bulk', label: 'Corporate Merchandise (MOQ 36+)' },
-  { id: 'personal', label: 'Personal Keepsakes (No MOQ)' },
+const ORDER_MODES: Array<{ id: OrderMode; label: string; tag: string }> = [
+  { id: 'all', label: 'All Products', tag: 'BTB & BTC' },
+  { id: 'bulk', label: 'BTB Corporate (MOQ 36+)', tag: 'BTB' },
+  { id: 'personal', label: 'BTC Keepsakes (No MOQ)', tag: 'BTC' },
 ];
 
 export const ShopSection: React.FC<ShopSectionProps> = ({
@@ -147,34 +147,39 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
                       className={`text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full flex items-center gap-1.5 ${
                         isCorporate
                           ? 'bg-[#6D2E58]/15 text-[#C88DA0] border border-[#6D2E58]/30'
-                          : 'bg-[#C88DA0]/15 text-[#6D2E58] border border-[#C88DA0]/30'
+                          : 'bg-[#25D366]/15 text-[#1b7a42] dark:text-[#a3f7c1] border border-[#25D366]/30'
                       }`}
                     >
                       {isCorporate ? (
                         <>
                           <Building2 className="w-3 h-3 text-[#C88DA0]" />
-                          <span>MOQ: 36 Pieces</span>
+                          <span>BTB · MOQ 36+ pcs</span>
                         </>
                       ) : (
                         <>
-                          <Heart className="w-3 h-3 text-[#C88DA0]" />
-                          <span>No MOQ (From 1 pc)</span>
+                          <Heart className="w-3 h-3 text-[#25D366]" />
+                          <span>BTC · No MOQ (1 pc)</span>
                         </>
                       )}
                     </span>
-                    <span className="font-serif text-base font-semibold text-[#6D2E58]">
+                    <span className="font-serif text-base font-semibold text-[#6D2E58] dark:text-[#EBC6CF]">
                       {product.priceLabel}
                     </span>
                   </div>
 
                   {/* Product Photography Container */}
-                  <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-black/10 border border-current/10 relative mb-4">
+                  <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-white/50 dark:bg-black/20 border border-current/10 relative mb-4 flex items-center justify-center p-2">
                     <img
-                      src={product.imageUrl || getProductImage(product.id)}
+                      src={encodeURI(product.imageUrl || getProductImage(product.id))}
                       alt={product.name}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full ${
+                        (product.imageUrl || '').toLowerCase().includes('.png') ||
+                        (product.imageUrl || '').toLowerCase().includes('client given')
+                          ? 'object-contain p-2'
+                          : 'object-cover'
+                      } transition-transform duration-500 group-hover:scale-105`}
                       onError={(e) => {
                         const target = e.currentTarget as HTMLImageElement;
                         target.src = '/assets/catalog/corporate-merchandise/standard-mousepad.jpg';

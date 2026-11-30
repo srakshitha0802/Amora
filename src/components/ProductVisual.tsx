@@ -30,14 +30,21 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   const [imgFailed, setImgFailed] = React.useState(false);
 
   if (imageUrl && !imgFailed && !uploadedImage) {
+    const isClientPng =
+      imageUrl.toLowerCase().includes('.png') ||
+      imageUrl.toLowerCase().includes('client given') ||
+      imageUrl.toLowerCase().includes('stickers') ||
+      imageUrl.toLowerCase().includes('polaroid');
     return (
       <div className="relative w-full h-full overflow-hidden bg-[#F5F0E8] flex items-center justify-center">
         <img
-          src={imageUrl}
+          src={encodeURI(imageUrl)}
           alt={alt}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover"
+          className={`w-full h-full ${
+            isClientPng ? 'object-contain p-2.5' : 'object-cover'
+          } transition-transform duration-300 group-hover:scale-105`}
         />
         {mode === 'studio' && customText && (
           <div className="absolute bottom-4 inset-x-4 bg-black/70 backdrop-blur-md text-white p-2.5 rounded-xl text-center border border-white/20 shadow-lg">

@@ -30,6 +30,8 @@ export type ProductVisualType =
   | 'keychain'
   | 'magnet';
 
+export type BusinessModel = 'BTB' | 'BTC' | 'BOTH';
+
 export interface Product {
   id: string;
   name: string;
@@ -37,6 +39,7 @@ export interface Product {
   categories: Exclude<ProductCategory, 'All'>[];
   primaryCategory: Exclude<ProductCategory, 'All'>;
   isBulkOnly: boolean;
+  businessModel?: BusinessModel;
   moq: number;
   priceLabel: string;
   unitPriceEstimate: number;

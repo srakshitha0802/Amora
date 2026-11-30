@@ -114,7 +114,7 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
 
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap gap-3 sm:gap-3.5 items-center mb-4 w-full sm:w-auto">
-              {/* Primary: Corporate Merchandise (MOQ 36) -> */}
+              {/* Primary: BTB Corporate Merchandise (MOQ 36) -> */}
               <button
                 type="button"
                 onClick={() => {
@@ -123,13 +123,13 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
                 }}
                 className="rounded-full px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold transition-all duration-200 inline-flex items-center gap-2.5 shadow-lg shadow-[#702D58]/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#702D58]/35 active:translate-y-0 cursor-pointer bg-[#702D58] text-white hover:bg-[#592345] border border-[#C77F98]/40 group"
               >
-                <span>Corporate Merchandise (MOQ 36)</span>
+                <span>BTB Corporate Merchandise (MOQ 36+)</span>
                 <span className="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1 text-white">
                   arrow_forward
                 </span>
               </button>
 
-              {/* Secondary: Personal Keepsakes (No MOQ) -> */}
+              {/* Secondary: BTC Personal Keepsakes (No MOQ) -> */}
               <button
                 type="button"
                 onClick={() => {
@@ -138,7 +138,7 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
                 }}
                 className="rounded-full px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold transition-all duration-200 inline-flex items-center gap-2.5 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border backdrop-blur-md bg-white/95 border-[#EBC5CC] hover:bg-white text-[#34232F] shadow-sm group"
               >
-                <span>Personal Keepsakes (No MOQ)</span>
+                <span>BTC Personal Keepsakes (No MOQ)</span>
                 <span className="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1 text-[#702D58]">
                   arrow_forward
                 </span>
@@ -255,10 +255,10 @@ export const ParticleHero: React.FC<ParticleHeroProps> = ({
                   {/* Text Hierarchy */}
                   <div className="text-left pr-1">
                     <p className="text-xs sm:text-sm font-bold text-[#34232F] leading-tight">
-                      Corporate Gifting
+                      BTB Corporate Studio
                     </p>
                     <p className="text-[10px] sm:text-xs text-[#76636D] font-medium mt-0.5">
-                      MOQ 36 Pieces
+                      MOQ 36+ Pieces
                     </p>
                   </div>
 

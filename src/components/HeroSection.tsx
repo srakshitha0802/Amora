@@ -82,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExplorePersonal}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg bg-[#3B0D27] text-[#FDFBF7] hover:bg-[#59163C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B0D27]"
               >
-                Explore Personal Gifting
+                Explore BTC Keepsakes (No MOQ)
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
@@ -90,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreCorporate}
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-lg bg-[#FCE7F3] text-[#3B0D27] border border-[#EBDCE4] hover:bg-[#F9D8E6] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B0D27]"
               >
-                Corporate Bulk Enquiry (MOQ 30+)
+                BTB Corporate Bulk (MOQ 36+)
               </button>
             </div>
           </div>
@@ -101,7 +101,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* LEFT: Individual Keepsakes */}
           <div className="relative rounded-2xl bg-[#FCE7F3]/65 border border-[#EBDCE4] p-7 sm:p-9 flex flex-col justify-between overflow-hidden min-h-[390px]">
             <div className="relative z-10 flex items-center justify-between gap-4 text-xs text-[#6E5D66] mb-6">
-              <span className="font-semibold text-[#3B0D27]">01. Individual Keepsakes</span>
+              <span className="font-semibold text-[#3B0D27]">01. BTC Individual Keepsakes</span>
               <span>No Minimum Order · Personal Gifting</span>
             </div>
 
@@ -178,8 +178,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
 
             <div className="relative z-10 flex items-center justify-between gap-4 text-xs text-[#F9D8E6]/85 mb-6">
-              <span className="font-semibold text-[#FDFBF7]">02. Corporate Studio</span>
-              <span>Strict MOQ: 30+ Pieces · B2B Kits</span>
+              <span className="font-semibold text-[#FDFBF7]">02. BTB Corporate Studio</span>
+              <span>Strict MOQ: 36+ Pieces · B2B Kits</span>
             </div>
 
             {/* Executive Corporate Welcome Kit Flat-lay */}

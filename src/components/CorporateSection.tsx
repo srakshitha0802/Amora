@@ -23,6 +23,7 @@ import type {
 } from '../types';
 
 interface CorporateSectionProps {
+  products?: any;
   prefill: CorporatePrefill | null;
   onAddKitToShortlist: (items: Omit<ShortlistItem, 'id'>[]) => void;
   theme?: 'dark' | 'light';
@@ -30,22 +31,29 @@ interface CorporateSectionProps {
 
 const BULK_PRODUCT_OPTIONS = [
   'Executive Onboarding Welcome Kit',
-  'A++ White Ceramic Mug',
-  'Imported Black Patch Mug',
+  'Multipurpose Corporate Backpack',
+  'Premium PU Laptop Sleeve (15.6")',
+  'Belvo Executive Black Folio & Messenger Bag',
+  'Belvo Executive Cognac Brown Leather Bag',
+  'Belvo Signature Canvas Tote',
   'Executive Notebook & Pen Gift Set',
   'Premium Diary with Metallic Lock & Pen',
-  'Premium PU Laptop Sleeve (15.6")',
-  'Multipurpose Corporate Backpack',
-  'Personalised MDF Sublimation Fridge Magnets',
-  'Custom Printed Mousepad',
-  'Custom Printed Round Mousepad',
-  'Custom Printed Keyboard / Table Mat',
+  'Executive Slate Grey Textured Diary Set',
+  'Executive Hardbound Onyx Journal Set',
+  'Stainless Steel Insulated Travel Tumbler',
+  'Customised Ceramic Duo Cups Gift Set',
+  'A++ White Ceramic Mug',
+  'Imported Black Patch Mug',
   'Custom Printed Coffee Mug',
   'Custom Printed Sipper Bottle',
   'Custom Printed Sports Bottle',
+  'Custom Printed Mousepad',
+  'Custom Printed Round Mousepad',
+  'Custom Printed Keyboard / Table Mat',
   'Hook Leather Keychain',
   'Stainless Steel Shape Keychain',
   'UV Clear Acrylic Keychain',
+  'Personalised MDF Sublimation Fridge Magnets',
   'Mobile Touch Stylus Pen',
   'Executive Metal Ball Pen',
   'Custom Mix / Employee Welcome Kit',
@@ -56,10 +64,18 @@ function formatInr(amount: number): string {
 }
 
 export const CorporateSection: React.FC<CorporateSectionProps> = ({
+  products,
   prefill,
   onAddKitToShortlist,
   theme = 'dark',
 }) => {
+  const bulkList = React.useMemo(() => {
+    if (products && products.length > 0) {
+      return (products as any[]).filter((p) => p.isBulkOnly);
+    }
+    return BULK_PRODUCTS;
+  }, [products]);
+
   // Interactive Corporate Kit Estimator State
   const [selectedKitIds, setSelectedKitIds] = React.useState<string[]>([
     'custom-printed-sipper-bottle',
@@ -114,7 +130,7 @@ export const CorporateSection: React.FC<CorporateSectionProps> = ({
     PRINTING_FINISHES.find((f) => f.id === selectedFinishId) ?? PRINTING_FINISHES[0];
 
   const estimatorSummary = React.useMemo(() => {
-    const selectedProducts = BULK_PRODUCTS.filter((p) => selectedKitIds.includes(p.id));
+    const selectedProducts = bulkList.filter((p) => selectedKitIds.includes(p.id));
     const tier =
       effectiveTeamSize >= 200
         ? { name: 'Enterprise Run (200+ pcs)', discountLabel: '18% volume savings', discount: 0.18 }
@@ -418,8 +434,8 @@ export const CorporateSection: React.FC<CorporateSectionProps> = ({
                 }`}>
                   1. Select items for your kit (MOQ 36+ each)
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {BULK_PRODUCTS.map((product) => {
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-1">
+                  {bulkList.map((product) => {
                     const checked = selectedKitIds.includes(product.id);
                     return (
                       <button

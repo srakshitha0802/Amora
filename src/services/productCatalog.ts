@@ -12,7 +12,7 @@ const DATABASE_NAME = 'amora-product-catalog';
 const DATABASE_VERSION = 1;
 const PRODUCTS_STORE = 'products';
 const META_STORE = 'meta';
-const SEEDED_KEY = 'catalog-seeded-v1';
+const SEEDED_KEY = 'catalog-seeded-v3';
 const CHANGE_EVENT = 'amora:catalog-changed';
 const CHANNEL_NAME = 'amora-product-catalog';
 
@@ -80,22 +80,16 @@ export async function initializeProductCatalog(): Promise<void> {
         return;
       }
 
-      const countRequest = productsStore.count();
-      countRequest.onsuccess = () => {
-        if (countRequest.result === 0) {
-          PRODUCTS.forEach((product) => {
-            productsStore.put({
-              ...product,
-              price: product.unitPriceEstimate,
-              status: 'published',
-            } satisfies CatalogProduct);
-          });
-        }
-        metaStore.put(true, SEEDED_KEY);
-        resolve();
-      };
-      countRequest.onerror = () =>
-        reject(countRequest.error ?? new Error('Could not initialize the product catalog.'));
+      // Upsert all default products with updated images and categories
+      PRODUCTS.forEach((product) => {
+        productsStore.put({
+          ...product,
+          price: product.unitPriceEstimate,
+          status: 'published',
+        } satisfies CatalogProduct);
+      });
+      metaStore.put(true, SEEDED_KEY);
+      resolve();
     };
     seededRequest.onerror = () =>
       reject(seededRequest.error ?? new Error('Could not read product catalog metadata.'));
