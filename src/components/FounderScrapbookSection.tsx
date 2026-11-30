@@ -119,7 +119,7 @@ export const FounderScrapbookSection: React.FC<FounderScrapbookSectionProps> = (
 
                 <div className="aspect-[4/3] rounded-xl overflow-hidden bg-black/10 relative mb-3">
                   <img
-                    src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80"
+                    src="/assets/catalog/b2c/polaroids.jpg"
                     alt="Handcrafted personal polaroids from June 2025"
                     className="w-full h-full object-cover"
                   />

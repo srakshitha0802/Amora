@@ -861,7 +861,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -870,7 +870,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "golden days",
-    "imageUrl": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "matte-polaroids-8",
@@ -901,7 +901,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -910,7 +910,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "summer memories",
-    "imageUrl": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "matte-polaroids-16",
@@ -941,7 +941,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -950,7 +950,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "kalyan chapter",
-    "imageUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "glossy-polaroids-5",
@@ -981,7 +981,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -990,7 +990,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "city lights",
-    "imageUrl": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "glossy-polaroids-8",
@@ -1021,7 +1021,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1030,7 +1030,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "sunshine days",
-    "imageUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "glossy-polaroids-16",
@@ -1061,7 +1061,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1070,7 +1070,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "the journey",
-    "imageUrl": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "kpop-group-pack",
@@ -1102,7 +1102,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1111,7 +1111,7 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "IDOL EDITION",
-    "imageUrl": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "film-strips-3",
@@ -1142,7 +1142,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1269,7 +1269,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/spotify-frame.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1278,7 +1278,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#25D366",
     "defaultSampleText": "our song · 02:14",
-    "imageUrl": "https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg"
   },
   {
     "id": "spotify-polaroids-5",
@@ -1310,7 +1310,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/spotify-frame.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1319,7 +1319,7 @@
     "visualType": "polaroids",
     "defaultAccent": "#25D366",
     "defaultSampleText": "soundtrack of us",
-    "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/spotify-frame.jpg"
   },
   {
     "id": "photobooth-strips-3",
@@ -1351,7 +1351,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/polaroids.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1360,7 +1360,7 @@
     "visualType": "photostrips-letters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "always & forever",
-    "imageUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/polaroids.jpg"
   },
   {
     "id": "goofy-cat-stickers",
@@ -1391,7 +1391,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1400,7 +1400,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "cat vibes",
-    "imageUrl": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "demon-slayer-stickers",
@@ -1431,7 +1431,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1440,7 +1440,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "slayer pack",
-    "imageUrl": "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "cool-laptop-stickers",
@@ -1471,7 +1471,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1581291518655-9523c932edcf?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1480,7 +1480,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "build cool things",
-    "imageUrl": "https://images.unsplash.com/photo-1581291518655-9523c932edcf?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "bts-stickers",
@@ -1511,7 +1511,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1520,7 +1520,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#D8C6E6",
     "defaultSampleText": "Borahae",
-    "imageUrl": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "aesthetic-stickers-transparent",
@@ -1551,7 +1551,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1560,7 +1560,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "clear dreams",
-    "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "one-piece-stickers-transparent",
@@ -1591,7 +1591,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1600,7 +1600,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "straw hat pack",
-    "imageUrl": "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "custom-stickers-transparent",
@@ -1632,7 +1632,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1641,7 +1641,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "your logo here",
-    "imageUrl": "https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "custom-stickers-paper",
@@ -1673,7 +1673,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/stickers.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1682,7 +1682,7 @@
     "visualType": "sticker-sheet",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "bespoke pack",
-    "imageUrl": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/stickers.jpg"
   },
   {
     "id": "page-whisper",
@@ -1714,7 +1714,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/bookmarks.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1723,7 +1723,7 @@
     "visualType": "bookmark",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "One more chapter",
-    "imageUrl": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
   },
   {
     "id": "velour-mark",
@@ -1754,7 +1754,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/bookmarks.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1763,7 +1763,7 @@
     "visualType": "bookmark",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "read slowly",
-    "imageUrl": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
   },
   {
     "id": "whispered-duo",
@@ -1795,7 +1795,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/bookmarks.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1804,7 +1804,7 @@
     "visualType": "bookmark",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "together in stories",
-    "imageUrl": "https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
   },
   {
     "id": "classic-matte-duo",
@@ -1835,7 +1835,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/bookmarks.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1844,7 +1844,7 @@
     "visualType": "bookmark",
     "defaultAccent": "#2E2A32",
     "defaultSampleText": "still turning pages",
-    "imageUrl": "https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/bookmarks.jpg"
   },
   {
     "id": "a3-matte-grande",
@@ -1875,7 +1875,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/posters.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1884,7 +1884,7 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#6D2E58",
     "defaultSampleText": "GRANDE MATTE",
-    "imageUrl": "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg"
   },
   {
     "id": "a4-glossy-vivid",
@@ -1915,7 +1915,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/posters.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1924,7 +1924,7 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "VIVID GLOSS",
-    "imageUrl": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg"
   },
   {
     "id": "a3-glossy-grande",
@@ -1955,7 +1955,7 @@
     "moq": 1,
     "orderType": "consumer-ready",
     "isBulkOnly": false,
-    "image": "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80",
+    "image": "/assets/catalog/b2c/posters.jpg",
     "imageType": "actual-product-photo",
     "shippingIncluded": false,
     "priceStatus": "provided",
@@ -1964,6 +1964,6 @@
     "visualType": "photocards-posters",
     "defaultAccent": "#C88DA0",
     "defaultSampleText": "GRANDE GLOSS",
-    "imageUrl": "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=800&q=80"
+    "imageUrl": "/assets/catalog/b2c/posters.jpg"
   }
 ]
