@@ -118,17 +118,32 @@ class ErrorBoundary extends React.Component<React.PropsWithChildren<{ name?: str
 }
 
 function RootRouter() {
-  const [pathname, setPathname] = React.useState(() => window.location.pathname);
+  const [locationState, setLocationState] = React.useState(() => ({
+    pathname: typeof window !== 'undefined' ? window.location.pathname : '/',
+    hash: typeof window !== 'undefined' ? window.location.hash : '',
+  }));
 
   React.useEffect(() => {
     const handleLocationChange = () => {
-      setPathname(window.location.pathname);
+      setLocationState({
+        pathname: window.location.pathname,
+        hash: window.location.hash,
+      });
     };
     window.addEventListener('popstate', handleLocationChange);
-    return () => window.removeEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
   }, []);
 
-  if (pathname.startsWith('/admin')) {
+  const isAdminRoute =
+    locationState.pathname.startsWith('/admin') ||
+    locationState.hash.startsWith('#/admin') ||
+    locationState.hash.startsWith('#admin');
+
+  if (isAdminRoute) {
     return (
       <ErrorBoundary name="AdminPortal">
         <AdminPortal key="amora-admin-portal" />
