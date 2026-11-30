@@ -183,7 +183,7 @@ const B2C_CATEGORIES: Array<{
   {
     title: 'Spotify Keepsake Suite',
     subtitle: 'Golden standing acrylic frames & scannable song waveform polaroids',
-    policy: 'BTC · No MOQ · Custom Song',
+    policy: 'BTC · No MOQ · From ₹499',
     category: 'Personalised Gifts',
     image: '/assets/catalog/b2c/spotify-frame.jpg',
   },
@@ -211,7 +211,7 @@ const B2C_CATEGORIES: Array<{
   {
     title: 'Personalised Warm Photo Cushion',
     subtitle: 'Ambient LED glow photo cushion with soft plush velvet finish',
-    policy: 'BTC · No MOQ · Customised',
+    policy: 'BTC · No MOQ · From ₹599',
     category: 'Personalised Gifts',
     image: '/assets/catalog/b2c/personalised-gifts.jpg',
   },

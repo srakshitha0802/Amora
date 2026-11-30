@@ -12,7 +12,7 @@ const DATABASE_NAME = 'amora-product-catalog';
 const DATABASE_VERSION = 1;
 const PRODUCTS_STORE = 'products';
 const META_STORE = 'meta';
-const SEEDED_KEY = 'catalog-seeded-v3';
+const SEEDED_KEY = 'catalog-seeded-v4';
 const CHANGE_EVENT = 'amora:catalog-changed';
 const CHANNEL_NAME = 'amora-product-catalog';
 

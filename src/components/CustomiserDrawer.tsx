@@ -81,7 +81,8 @@ export const CustomiserDrawer: React.FC<CustomiserDrawerProps> = ({
 
   const whatsappMessage = [
     `Hello Amora.co! I'd like to enquire about a customised order:`,
-    `• Product: ${product.name} (${product.isBulkOnly ? 'Corporate Bulk — MOQ 30+' : 'Personal Keepsake — No MOQ'})`,
+    `• Product: ${product.name} (${product.isBulkOnly ? 'Corporate Bulk — MOQ 36+' : 'Personal Keepsake — No MOQ'})`,
+    `• Price: ${product.priceLabel} (Subtotal: ₹${(product.unitPriceEstimate * safeQty).toLocaleString('en-IN')})`,
     `• Quantity: ${safeQty} ${safeQty === 1 ? 'piece' : 'pieces'}`,
     `• Custom Text / Dedication: "${customText.trim() || 'None specified'}"`,
     `• Typography Style: ${fontStyle === 'serif' ? 'Editorial Serif' : 'Clean Modern Sans'}`,
@@ -136,7 +137,7 @@ export const CustomiserDrawer: React.FC<CustomiserDrawerProps> = ({
             <p className="text-xs text-[#FAF6F0]/70">
               Live Product Customiser ·{' '}
               <span className="font-semibold text-[#FAF6F0]">
-                {product.isBulkOnly ? 'MOQ: 30+ Pieces' : 'No MOQ · From 1 Piece'}
+                {product.isBulkOnly ? 'MOQ: 36+ Pieces (BTB)' : 'No MOQ · From 1 Piece (BTC)'}
               </span>
             </p>
             <h2
@@ -146,14 +147,20 @@ export const CustomiserDrawer: React.FC<CustomiserDrawerProps> = ({
               {product.name}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close customiser drawer"
-            className="w-10 h-10 rounded-lg border border-white/10 bg-[#0B0E14] text-[#FAF6F0] flex items-center justify-center text-[#FAF6F0] hover:bg-[#E3A4AE/20] transition-colors shrink-0 cursor-pointer"
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="text-right">
+              <span className="block text-[10px] uppercase tracking-wider font-semibold text-[#FAF6F0]/70">Price</span>
+              <span className="font-serif text-lg font-bold text-[#FAF6F0]">{product.priceLabel}</span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close customiser drawer"
+              className="w-10 h-10 rounded-lg border border-white/10 bg-[#0B0E14] text-[#FAF6F0] flex items-center justify-center text-[#FAF6F0] hover:bg-[#E3A4AE/20] transition-colors shrink-0 cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Drawer Body */}
@@ -307,9 +314,14 @@ export const CustomiserDrawer: React.FC<CustomiserDrawerProps> = ({
             </div>
 
             <div className="sm:col-span-5">
-              <label htmlFor="custom-qty" className="block text-xs font-semibold text-[#FAF6F0] mb-1.5">
-                4. Quantity {product.isBulkOnly ? '(Min. 30)' : '(From 1)'}
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label htmlFor="custom-qty" className="block text-xs font-semibold text-[#FAF6F0]">
+                  4. Quantity {product.isBulkOnly ? '(Min. 36)' : '(From 1)'}
+                </label>
+                <span className="text-xs font-semibold text-[#EBC6CF] tabular-nums">
+                  Total: ₹{(product.unitPriceEstimate * safeQty).toLocaleString('en-IN')}
+                </span>
+              </div>
               <input
                 id="custom-qty"
                 type="number"

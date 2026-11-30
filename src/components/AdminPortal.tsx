@@ -43,6 +43,8 @@ interface ProductForm {
   description: string;
   imageUrl: string;
   status: ProductStatus;
+  isBulkOnly: boolean;
+  moq: number;
 }
 
 function getRouteState(pathname: string): { page: AdminPage; productId: string | null } {
@@ -66,13 +68,16 @@ function formatPrice(value: number): string {
 }
 
 function asProductForm(product?: CatalogProduct): ProductForm {
+  const isBulk = product?.isBulkOnly ?? (product?.primaryCategory === 'Corporate Merchandise');
   return {
     name: product?.name ?? '',
     category: product?.primaryCategory ?? 'Personalised Gifts',
     price: product ? String(product.price) : '',
     description: product?.description ?? '',
     imageUrl: product?.imageUrl ?? '',
-    status: product?.status ?? 'draft',
+    status: product?.status ?? 'published',
+    isBulkOnly: isBulk,
+    moq: isBulk ? Math.max(product?.moq ?? 36, 36) : 1,
   };
 }
 
@@ -98,6 +103,398 @@ function productIdFromName(name: string): string {
   return `${slug || 'product'}-${Date.now().toString(36)}`;
 }
 
+interface ProductEditorProps {
+  initialProduct?: CatalogProduct;
+  onSave: (product: CatalogProduct) => Promise<void>;
+  onCancel: () => void;
+}
+
+function ProductEditor({ initialProduct, onSave, onCancel }: ProductEditorProps) {
+  const [form, setForm] = React.useState<ProductForm>(() => asProductForm(initialProduct));
+  const [imageName, setImageName] = React.useState('');
+  const [previewOpen, setPreviewOpen] = React.useState(false);
+  const [saving, setSaving] = React.useState(false);
+  const [editorError, setEditorError] = React.useState<string | null>(null);
+
+  const handleCategoryChange = (category: ProductForm['category']) => {
+    const isBulk = category === 'Corporate Merchandise';
+    setForm((current) => ({
+      ...current,
+      category,
+      isBulkOnly: isBulk,
+      moq: isBulk ? Math.max(current.moq, 36) : 1,
+    }));
+  };
+
+  const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setEditorError('Please choose a supported image file (PNG, JPG, WEBP).');
+      return;
+    }
+    if (file.size > IMAGE_SIZE_LIMIT) {
+      setEditorError('Images must be 5 MB or smaller.');
+      return;
+    }
+    try {
+      const imageUrl = await readImage(file);
+      setForm((current) => ({ ...current, imageUrl }));
+      setImageName(file.name);
+      setEditorError(null);
+    } catch (error) {
+      setEditorError(error instanceof Error ? error.message : 'Could not read the selected image.');
+    }
+  };
+
+  const handleSubmit = async (targetStatus: ProductStatus) => {
+    const name = form.name.trim();
+    const description = form.description.trim();
+    const price = Number(form.price);
+
+    if (!name) {
+      setEditorError('Please provide a product name.');
+      return;
+    }
+    if (!Number.isFinite(price) || price < 0) {
+      setEditorError('Please provide a valid, non-negative price.');
+      return;
+    }
+    if (!description) {
+      setEditorError('Please provide a description for the product.');
+      return;
+    }
+    if (!form.imageUrl) {
+      setEditorError('Please upload a product photo or image.');
+      return;
+    }
+
+    const isBulkOnly = form.isBulkOnly || form.category === 'Corporate Merchandise';
+    const moq = isBulkOnly ? Math.max(Number(form.moq) || 36, 36) : 1;
+    const unitLabel = initialProduct?.unitLabel ?? (isBulkOnly ? 'per piece' : 'per item');
+
+    const product: CatalogProduct = {
+      ...(initialProduct ?? {}),
+      id: initialProduct?.id ?? productIdFromName(name),
+      name,
+      shortName: initialProduct?.name === name ? initialProduct.shortName : name,
+      categories: [form.category],
+      primaryCategory: form.category,
+      isBulkOnly,
+      moq,
+      price: Math.round(price * 100) / 100,
+      priceLabel: `${formatPrice(price)} / ${unitLabel.replace(/^per\s+/, '')}`,
+      unitPriceEstimate: price,
+      unitLabel,
+      description,
+      specs: initialProduct?.specs ?? [
+        isBulkOnly ? `MOQ ${moq} pieces` : 'No MOQ (From 1 piece)',
+        '100% Genuine Studio Production',
+      ],
+      visualType: initialProduct?.visualType ?? 'photocards-posters',
+      defaultAccent: initialProduct?.defaultAccent ?? DEFAULT_ACCENT,
+      defaultSampleText: initialProduct?.defaultSampleText ?? 'amora.co',
+      imageUrl: form.imageUrl,
+      status: targetStatus,
+    };
+
+    setSaving(true);
+    setEditorError(null);
+    try {
+      await onSave(product);
+    } catch (error) {
+      setEditorError(error instanceof Error ? error.message : 'Could not save this product.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <section className="admin-content">
+      <button type="button" className="admin-back-button" onClick={onCancel}>
+        <ArrowLeft size={15} /> Back to products
+      </button>
+
+      <div className="admin-page-heading admin-editor-heading">
+        <div>
+          <div className="admin-eyebrow">PRODUCT CATALOGUE</div>
+          <h1>{initialProduct ? 'Edit product' : 'Create a product'}</h1>
+          <p>Give every detail a little thought. You can preview before saving.</p>
+        </div>
+        <span className={`admin-status is-${form.status}`}>{form.status}</span>
+      </div>
+
+      {editorError && (
+        <div className="admin-notice is-error" role="alert" style={{ marginBottom: '1.25rem' }}>
+          <CircleHelp size={16} />
+          <span>{editorError}</span>
+          <button type="button" aria-label="Dismiss error" onClick={() => setEditorError(null)}>
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
+      <form className="admin-editor-layout" onSubmit={(event) => event.preventDefault()}>
+        <div className="admin-editor-fields">
+          <section className="admin-panel">
+            <div className="admin-panel-heading">
+              <div>
+                <h2>Product details</h2>
+                <p>These details are shown in the public catalogue.</p>
+              </div>
+              <span className="admin-step">01</span>
+            </div>
+
+            <label className="admin-field">
+              Product name
+              <input
+                value={form.name}
+                onChange={(event) => setForm((current) => ({ ...current, name: event.currentTarget.value }))}
+                placeholder="e.g. Keepsake Polaroid Set"
+                required
+              />
+            </label>
+
+            <div className="admin-field-row">
+              <label className="admin-field">
+                Category
+                <select
+                  value={form.category}
+                  onChange={(event) => handleCategoryChange(event.currentTarget.value as ProductForm['category'])}
+                >
+                  {PRODUCT_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="admin-field">
+                Price (₹)
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={form.price}
+                  onChange={(event) => setForm((current) => ({ ...current, price: event.currentTarget.value }))}
+                  placeholder="0.00"
+                  required
+                />
+              </label>
+            </div>
+
+            <div className="admin-field-row">
+              <label className="admin-field">
+                Audience / Order Type
+                <select
+                  value={form.isBulkOnly ? 'btb' : 'btc'}
+                  onChange={(event) => {
+                    const isBulk = event.currentTarget.value === 'btb';
+                    setForm((current) => ({
+                      ...current,
+                      isBulkOnly: isBulk,
+                      moq: isBulk ? Math.max(current.moq, 36) : 1,
+                    }));
+                  }}
+                >
+                  <option value="btc">BTC · Personal Keepsake (No MOQ · 1 pc)</option>
+                  <option value="btb">BTB · Corporate Merchandise (MOQ 36+)</option>
+                </select>
+              </label>
+
+              {form.isBulkOnly && (
+                <label className="admin-field">
+                  Minimum Order Quantity (MOQ)
+                  <input
+                    type="number"
+                    min="36"
+                    step="1"
+                    value={form.moq}
+                    onChange={(event) => setForm((current) => ({ ...current, moq: Number(event.currentTarget.value) || 36 }))}
+                    placeholder="36"
+                    required
+                  />
+                </label>
+              )}
+            </div>
+
+            <label className="admin-field">
+              Description
+              <textarea
+                value={form.description}
+                onChange={(event) => setForm((current) => ({ ...current, description: event.currentTarget.value }))}
+                placeholder="Describe the materials, finish, and little details that make it special…"
+                rows={5}
+                required
+              />
+            </label>
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel-heading">
+              <div>
+                <h2>Product image</h2>
+                <p>Upload a clear image, up to 5 MB.</p>
+              </div>
+              <span className="admin-step">02</span>
+            </div>
+            <label className="admin-upload-zone">
+              {form.imageUrl ? (
+                <img src={form.imageUrl} alt="Product image preview" />
+              ) : (
+                <span className="admin-upload-prompt">
+                  <ImagePlus size={25} />
+                  <strong>Choose an image</strong>
+                  <small>PNG, JPG, WEBP · up to 5 MB</small>
+                </span>
+              )}
+              <input type="file" accept="image/*" onChange={(event) => void handleImageChange(event)} />
+            </label>
+            <div className="admin-upload-meta">
+              {imageName || (form.imageUrl ? 'Current product image' : 'No image selected')}{' '}
+              {form.imageUrl && (
+                <label className="admin-replace-image">
+                  Replace image
+                  <input type="file" accept="image/*" onChange={(event) => void handleImageChange(event)} />
+                </label>
+              )}
+            </div>
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel-heading">
+              <div>
+                <h2>Publishing</h2>
+                <p>Drafts stay hidden from public visitors.</p>
+              </div>
+              <span className="admin-step">03</span>
+            </div>
+            <div className="admin-publish-options">
+              <button
+                type="button"
+                className={form.status === 'draft' ? 'is-selected' : ''}
+                onClick={() => setForm((current) => ({ ...current, status: 'draft' }))}
+              >
+                <Pencil size={16} />
+                <span>
+                  <strong>Save as draft</strong>
+                  <small>Keep this product private</small>
+                </span>
+                {form.status === 'draft' && <Check size={16} />}
+              </button>
+              <button
+                type="button"
+                className={form.status === 'published' ? 'is-selected' : ''}
+                onClick={() => setForm((current) => ({ ...current, status: 'published' }))}
+              >
+                <Eye size={16} />
+                <span>
+                  <strong>Publish</strong>
+                  <small>Show it in this browser’s storefront</small>
+                </span>
+                {form.status === 'published' && <Check size={16} />}
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <aside className="admin-editor-aside">
+          <section className="admin-panel admin-preview-card">
+            <div className="admin-panel-heading">
+              <div>
+                <h2>Live preview</h2>
+                <p>A quick look at your product.</p>
+              </div>
+              <span className="admin-step">
+                <Eye size={15} />
+              </span>
+            </div>
+            <div className="admin-preview-image">
+              {form.imageUrl ? <img src={form.imageUrl} alt="" /> : <ImagePlus size={26} />}
+            </div>
+            <span className="admin-product-category">
+              {form.isBulkOnly ? 'BTB · ' : 'BTC · '}
+              {form.category}
+            </span>
+            <h3>{form.name || 'Your product name'}</h3>
+            <p className="admin-preview-price">{form.price ? formatPrice(Number(form.price) || 0) : '₹—'}</p>
+            <p className="admin-product-description">
+              {form.description || 'Your product description will appear here.'}
+            </p>
+            <button
+              type="button"
+              className="admin-secondary-button admin-preview-button"
+              onClick={() => setPreviewOpen(true)}
+            >
+              <Eye size={15} /> View larger preview
+            </button>
+          </section>
+
+          <div className="admin-storage-note">
+            <ShieldCheck size={16} />
+            <p>Saved in IndexedDB on this device. Published products will immediately appear on your public storefront.</p>
+          </div>
+
+          <div className="admin-editor-actions">
+            <button type="button" className="admin-secondary-button" onClick={() => setPreviewOpen(true)}>
+              <Eye size={15} /> Preview
+            </button>
+            <button
+              type="button"
+              className="admin-primary-button"
+              disabled={saving}
+              onClick={() => void handleSubmit(form.status)}
+            >
+              {saving ? 'Saving…' : form.status === 'published' ? 'Save & publish' : 'Save draft'}{' '}
+              <ArrowUpRight size={15} />
+            </button>
+          </div>
+        </aside>
+      </form>
+
+      {previewOpen && (
+        <div
+          className="admin-modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPreviewOpen(false);
+          }}
+        >
+          <section className="admin-preview-modal" role="dialog" aria-modal="true" aria-labelledby="admin-preview-title">
+            <button
+              type="button"
+              aria-label="Close preview"
+              className="admin-modal-close"
+              onClick={() => setPreviewOpen(false)}
+            >
+              <X size={19} />
+            </button>
+            {form.imageUrl ? (
+              <img src={form.imageUrl} alt={form.name || 'Product preview'} />
+            ) : (
+              <div className="admin-modal-image-placeholder">
+                <ImagePlus size={30} /> Image needed
+              </div>
+            )}
+            <div className="admin-modal-copy">
+              <span className="admin-product-category">
+                {form.isBulkOnly ? 'BTB · ' : 'BTC · '}
+                {form.category}
+              </span>
+              <h2 id="admin-preview-title">{form.name || 'Your product name'}</h2>
+              <strong>{form.price ? formatPrice(Number(form.price) || 0) : '₹—'}</strong>
+              <p>{form.description || 'Your product description will appear here.'}</p>
+              <span className={`admin-status is-${form.status}`}>{form.status}</span>
+            </div>
+          </section>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function AdminPortal() {
   const [authenticated, setAuthenticated] = React.useState(hasAdminSession);
   const [route, setRoute] = React.useState(() => getRouteState(window.location.pathname));
@@ -109,10 +506,6 @@ export default function AdminPortal() {
   const [loginError, setLoginError] = React.useState<string | null>(null);
   const [notice, setNotice] = React.useState<{ kind: 'success' | 'error'; text: string } | null>(null);
   const [search, setSearch] = React.useState('');
-  const [form, setForm] = React.useState<ProductForm>(() => asProductForm());
-  const [previewOpen, setPreviewOpen] = React.useState(false);
-  const [saving, setSaving] = React.useState(false);
-  const [imageName, setImageName] = React.useState('');
 
   const refreshCatalog = React.useCallback(async () => {
     setCatalogLoading(true);
@@ -135,16 +528,6 @@ export default function AdminPortal() {
   React.useEffect(() => {
     if (authenticated) void refreshCatalog();
   }, [authenticated, refreshCatalog]);
-
-  React.useEffect(() => {
-    if (route.page !== 'editor' || !authenticated) return;
-    const product = route.productId
-      ? catalog.find((item) => item.id === route.productId)
-      : undefined;
-    setForm(asProductForm(product));
-    setImageName('');
-    setPreviewOpen(false);
-  }, [route, catalog, authenticated]);
 
   const navigate = (path: string) => {
     window.history.pushState({}, '', path);
@@ -181,106 +564,6 @@ export default function AdminPortal() {
       navigate('/admin');
     } catch {
       setNotice({ kind: 'error', text: 'Could not clear the admin session in this browser.' });
-    }
-  };
-
-  const beginNewProduct = () => {
-    setForm(asProductForm());
-    setImageName('');
-    navigate('/admin/products/new');
-  };
-
-  const beginEditProduct = (product: CatalogProduct) => {
-    setForm(asProductForm(product));
-    setImageName('');
-    navigate(`/admin/products/${encodeURIComponent(product.id)}/edit`);
-  };
-
-  const handleImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = '';
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setNotice({ kind: 'error', text: 'Choose a supported image file.' });
-      return;
-    }
-    if (file.size > IMAGE_SIZE_LIMIT) {
-      setNotice({ kind: 'error', text: 'Images must be 5 MB or smaller.' });
-      return;
-    }
-    try {
-      const imageUrl = await readImage(file);
-      setForm((current) => ({ ...current, imageUrl }));
-      setImageName(file.name);
-      setNotice(null);
-    } catch (error) {
-      setNotice({
-        kind: 'error',
-        text: error instanceof Error ? error.message : 'Could not read the selected image.',
-      });
-    }
-  };
-
-  const saveProduct = async (status: ProductStatus) => {
-    const name = form.name.trim();
-    const description = form.description.trim();
-    const price = Number(form.price);
-    if (!name || !description || !Number.isFinite(price) || price < 0 || !form.imageUrl) {
-      setNotice({
-        kind: 'error',
-        text: 'Add a name, image, non-negative price, and description before saving.',
-      });
-      return;
-    }
-
-    const existing = route.productId
-      ? catalog.find((item) => item.id === route.productId)
-      : undefined;
-    if (route.productId && !existing) {
-      setNotice({ kind: 'error', text: 'This product no longer exists. Refresh the catalog and try again.' });
-      return;
-    }
-
-    const isBulkOnly = form.category === 'Corporate Merchandise';
-    const unitLabel = existing?.unitLabel ?? (isBulkOnly ? 'per piece' : 'per item');
-    const product: CatalogProduct = {
-      ...(existing ?? {}),
-      id: existing?.id ?? productIdFromName(name),
-      name,
-      shortName: existing?.name === name ? existing.shortName : name,
-      categories: [form.category],
-      primaryCategory: form.category,
-      isBulkOnly,
-      moq: isBulkOnly ? Math.max(existing?.moq ?? 36, 36) : 1,
-      price: Math.round(price * 100) / 100,
-      priceLabel: `${formatPrice(price)} / ${unitLabel.replace(/^per\s+/, '')}`,
-      unitPriceEstimate: price,
-      unitLabel,
-      description,
-      specs: existing?.specs ?? [],
-      visualType: existing?.visualType ?? 'photocards-posters',
-      defaultAccent: existing?.defaultAccent ?? DEFAULT_ACCENT,
-      defaultSampleText: existing?.defaultSampleText ?? 'amora.co',
-      imageUrl: form.imageUrl,
-      status,
-    };
-
-    setSaving(true);
-    try {
-      await saveCatalogProduct(product);
-      await refreshCatalog();
-      setNotice({
-        kind: 'success',
-        text: status === 'published' ? 'Product published to this browser’s catalog.' : 'Draft saved successfully.',
-      });
-      navigate('/admin/products');
-    } catch (error) {
-      setNotice({
-        kind: 'error',
-        text: error instanceof Error ? error.message : 'Could not save this product.',
-      });
-    } finally {
-      setSaving(false);
     }
   };
 
@@ -400,7 +683,10 @@ export default function AdminPortal() {
 
       <main className="admin-main">
         <header className="admin-topbar">
-          <div className="admin-breadcrumb">Workspace <ChevronRight size={14} /> <span>{route.page === 'editor' ? (editingProduct ? 'Edit product' : 'New product') : route.page === 'products' ? 'Products' : 'Overview'}</span></div>
+          <div className="admin-breadcrumb">
+            Workspace <ChevronRight size={14} />{' '}
+            <span>{route.page === 'editor' ? (editingProduct ? 'Edit product' : 'New product') : route.page === 'products' ? 'Products' : 'Overview'}</span>
+          </div>
           <div className="admin-topbar-actions">
             <a href="/" className="admin-store-link"><ArrowUpRight size={15} /> Visit storefront</a>
             <span className="admin-avatar" aria-label="Admin">A</span>
@@ -425,7 +711,9 @@ export default function AdminPortal() {
           <section className="admin-content">
             <div className="admin-page-heading">
               <div><div className="admin-eyebrow">YOUR STUDIO, AT A GLANCE</div><h1>Good to see you.</h1><p>Manage the products that tell the Amora story.</p></div>
-              <button type="button" className="admin-primary-button" onClick={beginNewProduct}><Plus size={17} /> Add product</button>
+              <button type="button" className="admin-primary-button" onClick={() => navigate('/admin/products/new')}>
+                <Plus size={17} /> Add product
+              </button>
             </div>
             <div className="admin-stat-grid">
               <article className="admin-stat-card"><span className="admin-stat-icon"><Package size={18} /></span><span className="admin-stat-label">Total products</span><strong>{catalog.length}</strong><small>In your catalogue</small></article>
@@ -438,7 +726,7 @@ export default function AdminPortal() {
                 {catalogLoading ? <p className="admin-empty">Loading your catalogue…</p> : catalog.length ? (
                   <div className="admin-recent-list">
                     {[...catalog].slice(-5).reverse().map((product) => (
-                      <button key={product.id} type="button" onClick={() => beginEditProduct(product)} className="admin-recent-row">
+                      <button key={product.id} type="button" onClick={() => navigate(`/admin/products/${encodeURIComponent(product.id)}/edit`)} className="admin-recent-row">
                         {product.imageUrl ? <img src={product.imageUrl} alt="" /> : <span className="admin-image-placeholder"><ImagePlus size={17} /></span>}
                         <span className="admin-recent-name"><strong>{product.name}</strong><small>{product.primaryCategory}</small></span>
                         <span className={`admin-status is-${product.status}`}>{product.status}</span><ChevronRight size={15} />
@@ -450,7 +738,7 @@ export default function AdminPortal() {
               <aside className="admin-tip-card">
                 <span className="admin-tip-icon"><ShieldCheck size={19} /></span>
                 <h2>Your catalogue, your device</h2>
-                <p>Products and uploads are stored in this browser. Publishing here does not sync changes to other visitors or devices.</p>
+                <p>Products and uploads are stored in this browser. Publishing here lets you test new product entries and pricing.</p>
                 <button type="button" className="admin-text-button" onClick={() => navigate('/admin/products')}>Manage products <ArrowUpRight size={15} /></button>
               </aside>
             </div>
@@ -461,7 +749,9 @@ export default function AdminPortal() {
           <section className="admin-content">
             <div className="admin-page-heading">
               <div><div className="admin-eyebrow">THE AMORA COLLECTION</div><h1>Products</h1><p>{catalog.length} products in your catalogue</p></div>
-              <button type="button" className="admin-primary-button" onClick={beginNewProduct}><Plus size={17} /> Add product</button>
+              <button type="button" className="admin-primary-button" onClick={() => navigate('/admin/products/new')}>
+                <Plus size={17} /> Add product
+              </button>
             </div>
             <div className="admin-catalog-toolbar">
               <label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.currentTarget.value)} placeholder="Search products or categories" /></label>
@@ -484,7 +774,9 @@ export default function AdminPortal() {
                       <p className="admin-product-price">{formatPrice(product.price)} <small>{product.unitLabel}</small></p>
                       <p className="admin-product-description">{product.description}</p>
                       <div className="admin-product-actions">
-                        <button type="button" onClick={() => beginEditProduct(product)}><Pencil size={14} /> Edit</button>
+                        <button type="button" onClick={() => navigate(`/admin/products/${encodeURIComponent(product.id)}/edit`)}>
+                          <Pencil size={14} /> Edit
+                        </button>
                         <button type="button" onClick={() => void changeProductStatus(product, product.status === 'published' ? 'draft' : 'published')}>
                           {product.status === 'published' ? <><Eye size={14} /> Unpublish</> : <><Check size={14} /> Publish</>}
                         </button>
@@ -494,78 +786,27 @@ export default function AdminPortal() {
                   </article>
                 ))}
               </div>
-            ) : <div className="admin-empty-card"><Package size={25} /><h2>No products found</h2><p>Try a different search or add your first product.</p><button type="button" className="admin-primary-button" onClick={beginNewProduct}><Plus size={16} /> Add product</button></div>}
+            ) : <div className="admin-empty-card"><Package size={25} /><h2>No products found</h2><p>Try a different search or add your first product.</p><button type="button" className="admin-primary-button" onClick={() => navigate('/admin/products/new')}><Plus size={16} /> Add product</button></div>}
           </section>
         )}
 
         {route.page === 'editor' && (
-          <section className="admin-content">
-            <button type="button" className="admin-back-button" onClick={() => navigate('/admin/products')}><ArrowLeft size={15} /> Back to products</button>
-            <div className="admin-page-heading admin-editor-heading">
-              <div><div className="admin-eyebrow">PRODUCT CATALOGUE</div><h1>{editingProduct ? 'Edit product' : 'Create a product'}</h1><p>Give every detail a little thought. You can preview before saving.</p></div>
-              <span className={`admin-status is-${form.status}`}>{form.status}</span>
-            </div>
-            {route.productId && !editingProduct ? (
-              <div className="admin-empty-card"><CircleHelp size={24} /><h2>Product not found</h2><p>This product may have been removed from another browser tab.</p><button type="button" onClick={() => navigate('/admin/products')} className="admin-secondary-button">Return to products</button></div>
-            ) : (
-              <form className="admin-editor-layout" onSubmit={(event) => event.preventDefault()}>
-                <div className="admin-editor-fields">
-                  <section className="admin-panel">
-                    <div className="admin-panel-heading"><div><h2>Product details</h2><p>These details are shown in the public catalogue.</p></div><span className="admin-step">01</span></div>
-                    <label className="admin-field">Product name<input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.currentTarget.value }))} placeholder="e.g. Keepsake Polaroid Set" required /></label>
-                    <div className="admin-field-row">
-                      <label className="admin-field">Category<select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.currentTarget.value as ProductForm['category'] }))}>{PRODUCT_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}</select></label>
-                      <label className="admin-field">Price (₹)<input type="number" min="0" step="0.01" value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.currentTarget.value }))} placeholder="0.00" required /></label>
-                    </div>
-                    <label className="admin-field">Description<textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.currentTarget.value }))} placeholder="Describe the materials, finish, and little details that make it special…" rows={5} required /></label>
-                  </section>
-                  <section className="admin-panel">
-                    <div className="admin-panel-heading"><div><h2>Product image</h2><p>Upload a clear image, up to 5 MB.</p></div><span className="admin-step">02</span></div>
-                    <label className="admin-upload-zone">
-                      {form.imageUrl ? <img src={form.imageUrl} alt="Product image preview" /> : <span className="admin-upload-prompt"><ImagePlus size={25} /><strong>Choose an image</strong><small>PNG, JPG, WEBP · up to 5 MB</small></span>}
-                      <input type="file" accept="image/*" onChange={(event) => void handleImageChange(event)} />
-                    </label>
-                    <div className="admin-upload-meta">{imageName || (form.imageUrl ? 'Current product image' : 'No image selected')} {form.imageUrl && <label className="admin-replace-image">Replace image<input type="file" accept="image/*" onChange={(event) => void handleImageChange(event)} /></label>}</div>
-                  </section>
-                  <section className="admin-panel">
-                    <div className="admin-panel-heading"><div><h2>Publishing</h2><p>Drafts stay hidden from public visitors.</p></div><span className="admin-step">03</span></div>
-                    <div className="admin-publish-options">
-                      <button type="button" className={form.status === 'draft' ? 'is-selected' : ''} onClick={() => setForm((current) => ({ ...current, status: 'draft' }))}><Pencil size={16} /><span><strong>Save as draft</strong><small>Keep this product private</small></span>{form.status === 'draft' && <Check size={16} />}</button>
-                      <button type="button" className={form.status === 'published' ? 'is-selected' : ''} onClick={() => setForm((current) => ({ ...current, status: 'published' }))}><Eye size={16} /><span><strong>Publish</strong><small>Show it in this browser’s storefront</small></span>{form.status === 'published' && <Check size={16} />}</button>
-                    </div>
-                  </section>
-                </div>
-                <aside className="admin-editor-aside">
-                  <section className="admin-panel admin-preview-card">
-                    <div className="admin-panel-heading"><div><h2>Live preview</h2><p>A quick look at your product.</p></div><span className="admin-step"><Eye size={15} /></span></div>
-                    <div className="admin-preview-image">{form.imageUrl ? <img src={form.imageUrl} alt="" /> : <ImagePlus size={26} />}</div>
-                    <span className="admin-product-category">{form.category}</span>
-                    <h3>{form.name || 'Your product name'}</h3>
-                    <p className="admin-preview-price">{form.price ? formatPrice(Number(form.price) || 0) : '₹—'}</p>
-                    <p className="admin-product-description">{form.description || 'Your product description will appear here.'}</p>
-                    <button type="button" className="admin-secondary-button admin-preview-button" onClick={() => setPreviewOpen(true)}><Eye size={15} /> View larger preview</button>
-                  </section>
-                  <div className="admin-storage-note"><ShieldCheck size={16} /><p>Saved in IndexedDB on this device only. Published products will not automatically appear on other visitors’ devices.</p></div>
-                  <div className="admin-editor-actions">
-                    <button type="button" className="admin-secondary-button" onClick={() => setPreviewOpen(true)}><Eye size={15} /> Preview</button>
-                    <button type="button" className="admin-primary-button" disabled={saving} onClick={() => void saveProduct(form.status)}>{saving ? 'Saving…' : form.status === 'published' ? 'Save & publish' : 'Save draft'} <ArrowUpRight size={15} /></button>
-                  </div>
-                </aside>
-              </form>
-            )}
-          </section>
+          <ProductEditor
+            key={editingProduct ? editingProduct.id : 'new-product'}
+            initialProduct={editingProduct}
+            onSave={async (product) => {
+              await saveCatalogProduct(product);
+              await refreshCatalog();
+              setNotice({
+                kind: 'success',
+                text: product.status === 'published' ? `“${product.name}” published successfully.` : `“${product.name}” saved as draft.`,
+              });
+              navigate('/admin/products');
+            }}
+            onCancel={() => navigate('/admin/products')}
+          />
         )}
       </main>
-
-      {previewOpen && (
-        <div className="admin-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreviewOpen(false); }}>
-          <section className="admin-preview-modal" role="dialog" aria-modal="true" aria-labelledby="admin-preview-title">
-            <button type="button" aria-label="Close preview" className="admin-modal-close" onClick={() => setPreviewOpen(false)}><X size={19} /></button>
-            {form.imageUrl ? <img src={form.imageUrl} alt={form.name || 'Product preview'} /> : <div className="admin-modal-image-placeholder"><ImagePlus size={30} /> Image needed</div>}
-            <div className="admin-modal-copy"><span className="admin-product-category">{form.category}</span><h2 id="admin-preview-title">{form.name || 'Your product name'}</h2><strong>{form.price ? formatPrice(Number(form.price) || 0) : '₹—'}</strong><p>{form.description || 'Your product description will appear here.'}</p><span className={`admin-status is-${form.status}`}>{form.status}</span></div>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
