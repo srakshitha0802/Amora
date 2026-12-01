@@ -178,7 +178,7 @@ export const ShortlistDrawer: React.FC<ShortlistDrawerProps> = ({
                     <div className="flex items-start gap-3 min-w-0">
                       <div className="w-14 h-14 rounded-xl overflow-hidden bg-black/30 border border-white/10 shrink-0">
                         <img
-                          src={getProductImage(item.productId)}
+                          src={encodeURI(getProductImage(item.productId))}
                           alt={item.name}
                           className="w-full h-full object-cover"
                           onError={(e) => {

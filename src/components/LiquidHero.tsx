@@ -228,7 +228,7 @@ export const LiquidHero: React.FC<LiquidHeroProps> = ({
             onClick={onExploreCorporate}
             className="liquid-glass rounded-full px-6 py-3 text-sm font-medium text-[#FAF6F0] hover:bg-white/10 transition-colors inline-flex items-center gap-2"
           >
-            Explore Corporate Merchandise (MOQ 30+)
+            Explore Corporate Merchandise (MOQ 36+)
             <ArrowRight className="w-4 h-4 text-[#F3C69F]" />
           </button>
         </div>

@@ -201,7 +201,7 @@ export default function Endless({
   title = "Precision Branded",
   italicWord = "Merchandise",
   subtitle = "Bottles, ceramic mugs, desk mats & onboarding kits engineered for high-growth teams. Direct from our Kalyan studio.",
-  badge = "Track B • Strict MOQ: 30+ Pieces",
+  badge = "Track B • Strict MOQ: 36+ Pieces",
   ctaText = "Configure Corporate Kit Estimator ↓",
   onCtaClick,
   images = DEFAULT_IMAGE_URLS,

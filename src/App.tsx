@@ -214,7 +214,7 @@ export default function App() {
     if (bulkItems.length === 0) return;
 
     const uniqueNames = Array.from(new Set(bulkItems.map((b) => b.name)));
-    const maxQty = Math.max(30, ...bulkItems.map((b) => b.quantity));
+    const maxQty = Math.max(36, ...bulkItems.map((b) => b.quantity));
     const finish = bulkItems.find((b) => b.finish)?.finish ?? 'UV Print';
     const notes = bulkItems
       .map((b) => {

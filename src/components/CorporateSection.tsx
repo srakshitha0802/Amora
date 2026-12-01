@@ -243,26 +243,63 @@ export const CorporateSection: React.FC<CorporateSectionProps> = ({
     }
 
     setIsSubmitting(true);
+    const qty = Math.floor(parsedFormQty);
     try {
-      const qty = Math.floor(parsedFormQty);
-      let tierName = 'Standard Wholesale Tier (36–99 pcs)';
-      let discountFactor = 1.0;
-      if (qty >= 250) {
-        tierName = 'Enterprise Bulk Tier (250+ pcs)';
-        discountFactor = 0.85;
-      } else if (qty >= 100) {
-        tierName = 'Corporate Growth Tier (100–249 pcs)';
-        discountFactor = 0.92;
+      try {
+        const res = await fetch('/api/quotations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: customerName.trim(),
+            contactNumber: contactNumber.trim(),
+            email: email.trim(),
+            products: selectedFormProducts,
+            quantity: qty,
+            finish: formFinish,
+            requirements: requirements.trim(),
+            deliveryLocation: deliveryLocation.trim(),
+            artworkFileName: artworkFileName ?? null,
+          }),
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          if (res.ok && data?.ticket) {
+            setTicket(data.ticket as QuotationTicket);
+            return;
+          }
+          if (res.status >= 400 && res.status < 500 && data?.error) {
+            setFormError(String(data.error));
+            return;
+          }
+        }
+      } catch {
+        // Fallback to local calculation when backend is unreachable
       }
 
-      const avgBase = 250;
-      const finishAdder = formFinish === 'Laser Engraving' ? 35 : formFinish === 'UV Print' ? 25 : 15;
-      const estimatedPerUnit = Math.round((avgBase + finishAdder) * discountFactor);
-      const totalLow = Math.round(estimatedPerUnit * qty * 0.95);
+      const tier =
+        qty >= 200
+          ? { name: 'Enterprise Run (200+ pcs)', discount: 0.18 }
+          : qty >= 75
+            ? { name: 'Growth Team (75–199 pcs)', discount: 0.1 }
+            : { name: 'Starter Studio (36–74 pcs)', discount: 0 };
+
+      const finishAdder =
+        PRINTING_FINISHES.find((f) => f.name.toLowerCase() === formFinish.toLowerCase())
+          ?.perUnitAdder ?? 25;
+      const baseSum = selectedFormProducts.reduce((sum, label) => {
+        const match = bulkList.find(
+          (p) => p.name.toLowerCase() === label.toLowerCase()
+        );
+        return sum + (match?.unitPriceEstimate ?? 350) + finishAdder;
+      }, 0);
+      const estimatedPerUnit = Math.round(baseSum * (1 - tier.discount));
+      const totalLow = Math.round(estimatedPerUnit * qty * 0.92);
       const totalHigh = Math.round(estimatedPerUnit * qty * 1.08);
 
       const generatedTicket: QuotationTicket = {
-        ticketId: `AMORA-B2B-${Date.now().toString(36).toUpperCase()}`,
+        ticketId: `AMR-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
         createdAt: new Date().toISOString(),
         customerName: customerName.trim(),
         contactNumber: contactNumber.trim(),
@@ -270,10 +307,10 @@ export const CorporateSection: React.FC<CorporateSectionProps> = ({
         products: selectedFormProducts,
         quantity: qty,
         finish: formFinish,
-        requirements: requirements.trim(),
+        requirements: requirements.trim() || 'Standard brand placement & proof review requested.',
         deliveryLocation: deliveryLocation.trim(),
         artworkFileName: artworkFileName ?? null,
-        tierName,
+        tierName: tier.name,
         estimatedPerUnit,
         estimatedTotalRange: {
           low: totalLow,

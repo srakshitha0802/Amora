@@ -32,7 +32,7 @@ const CRAFT_PILLS = [
   {
     id: 'b2b',
     icon: Layers,
-    label: 'Strict 30+ B2B MOQ',
+    label: 'Strict 36+ B2B MOQ',
     description: 'Colour-calibrated UV printing across workspace drinkware & desk mats.',
     tag: 'Corporate Run',
   },
